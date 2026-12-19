@@ -58,17 +58,20 @@ experimentally evaluate the platform's detection quality and performance.
 
 ## 1.6 Objectives
 
-1. Analyse the literature on caries detection from intraoral photographs and compare
-   existing systems and technologies.
-2. Collect requirements from potential users and specify functional and non-functional
-   requirements with acceptance criteria.
-3. Design the architecture: web application, REST API, inference service, storage.
-4. Prepare open labelled datasets and train a caries detection model.
-5. Implement the backend, the inference service and the web application.
-6. Integrate a multimodal LLM to produce plain-language explanations.
-7. Evaluate detection quality against a multimodal LLM baseline and measure platform
-   performance under load.
-8. Deploy the platform and document the results.
+Each objective has a measure that can be checked at the end of the work (updated 19.12.2026 for
+the Capstone Project course; the course scope and MVP are in
+[12-project-charter.md](12-project-charter.md)).
+
+| # | Objective | Measure of success |
+|---|---|---|
+| 1 | Analyse the literature on caries detection from photographs and compare existing systems and technologies | ≥ 12 sources, ≥ 8 peer-reviewed, core sources from the last five years; 3–5 systems on 6–10 criteria; ≥ 3 technology decisions with 2–3 alternatives each |
+| 2 | Collect requirements from potential users and specify FR and NFR | 3–5 user interviews; every *Must* requirement has an acceptance criterion and a planned test |
+| 3 | Design the architecture: web application, REST API, inference service, storage | System context, use case, component, deployment and sequence diagrams in an editable format, each traced to requirements |
+| 4 | Prepare open labelled datasets and train a caries detection model | Two datasets merged with a frozen 70/15/15 split; mAP@0.5 ≥ 0.70 and recall ≥ 0.75 on the test split (NFR-7) |
+| 5 | Implement the backend, the inference service and the web application | All MVP requirements work end to end; each *Must* requirement has ≥ 1 passing automated test in CI; backend coverage ≥ 70% |
+| 6 | Integrate a multimodal LLM to produce plain-language explanations | 0 explanations that report caries when the detector found none (FR-8 test set); detection result still returned when the LLM is down (NFR-5) |
+| 7 | Evaluate detection quality against a multimodal LLM baseline and measure platform performance under load | RQ1 and RQ2 answered on the frozen test split with 95% confidence intervals; NFR-1–NFR-4 measured at 1, 5, 10 and 20 concurrent users |
+| 8 | Deploy the platform and document the results | `docker compose up` works on a clean machine using only the README (NFR-14); results in the explanatory note |
 
 ## 1.7 Expected outcomes
 

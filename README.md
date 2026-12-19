@@ -40,9 +40,29 @@ Full statement: [docs/01-project-proposal.md](docs/01-project-proposal.md).
 analysis history, user accounts, evaluation of detection quality and performance.
 **Out of scope:** clinical diagnosis, X-ray / CBCT analysis, treatment planning, mobile apps.
 
-**Current status (pre-defense 1):** analysis and design stage — proposal, literature review,
-system and technology comparisons, requirements, architecture diagrams, prototype and
-verification plan. Application code is not implemented yet.
+**Current status (19.12.2026, Capstone Project PA1):** analysis and design are complete
+(pre-defense 1, tag `pre-defense-1`); the project charter with the MVP for the course, success
+criteria, research questions and baselines is in [docs/12-project-charter.md](docs/12-project-charter.md).
+Application code is not implemented yet; implementation starts with the MTR vertical slice
+(dataset → model → `/detect` → upload → result).
+
+## Capstone Project course (CP 2026)
+
+The diploma project is developed within the 10-week Capstone Project course. Each assignment
+is submitted with a Git tag on `main`; the state of the project at the start of the course is
+the tag `pre-defense-1` (see [prior-work snapshot](docs/12-project-charter.md#129-prior-work-snapshot-state-at-the-start-of-the-course)).
+
+| Assignment | Week | Tag | Main evidence |
+|---|---|---|---|
+| PA1 Problem definition and related work | 2 | `pa1` | [12 Charter](docs/12-project-charter.md), [03 Literature review](docs/03-literature-review.md), [04](docs/04-existing-systems.md), [05](docs/05-technology-comparison.md) |
+| PA2 Project plan, requirements and design | 3 | `pa2` | planned |
+| MTR Prototype demonstration | 4 | `mtr` | planned |
+| PA3 Integrated implementation | 6 | `pa3` | planned |
+| PA4 Testing and evaluation | 8 | `pa4` | planned |
+| ETR Complete project package | 10 | `etr` | planned |
+
+AI use is disclosed in [docs/ai-usage.md](docs/ai-usage.md); key prompts are kept in
+[docs/ai-log.md](docs/ai-log.md).
 
 ## Selected technologies
 
@@ -66,14 +86,15 @@ Justification: [docs/05-technology-comparison.md](docs/05-technology-comparison.
   - [01 Proposal](docs/01-project-proposal.md) · [02 Relevance evidence](docs/02-relevance-evidence.md) · [03 Literature review](docs/03-literature-review.md)
   - [04 Existing systems](docs/04-existing-systems.md) · [05 Technology comparison](docs/05-technology-comparison.md) · [06 Requirements](docs/06-requirements.md)
   - [07 Architecture](docs/07-architecture.md) · [08 Prototype](docs/08-prototype.md) · [09 Verification plan](docs/09-verification-plan.md)
-  - [10 Project management and risks](docs/10-project-management.md) · [11 Supervisor feedback](docs/11-supervisor-feedback.md)
+  - [10 Project management and risks](docs/10-project-management.md) · [11 Supervisor feedback](docs/11-supervisor-feedback.md) · [12 Project charter](docs/12-project-charter.md)
+  - [AI usage statement](docs/ai-usage.md) · [AI prompt log](docs/ai-log.md)
 - Diagrams: [diagrams/](diagrams/)
 - Prototype: [prototype/](prototype/)
 
 ## Repository structure
 
 ```
-docs/          proposal, literature review, comparisons, requirements, verification plan
+docs/          proposal, charter, literature review, comparisons, requirements, verification plan
 diagrams/src   editable diagram sources (PlantUML)
 diagrams/export  rendered diagrams (PNG/SVG)
 prototype/     UI mockups of key user scenarios
