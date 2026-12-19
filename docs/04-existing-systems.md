@@ -61,12 +61,14 @@ accuracy, and (4) a plain-language explanation. The project fills this gap.
 > one narrative review; they describe declared functionality, not independently verified
 > performance.
 
-## 4.5 Sources
+## 4.5 Sources (IEEE)
 
-- [A1] Al Jallad N., Ly-Mapes O., Hao P., et al. Artificial intelligence-powered smartphone application, AICaries, improves at-home dental caries screening in children: Moderated and unmoderated usability test. *PLOS Digital Health*, 2022. https://doi.org/10.1371/journal.pdig.0000046
-- [A2] Assessing a Smartphone App (AICaries) That Uses Artificial Intelligence to Detect Dental Caries in Children: Protocol. *JMIR Research Protocols*, 2021. https://doi.org/10.2196/32921
-- [A3] DentalMonitoring — App Store listing. https://apps.apple.com/us/app/dentalmonitoring/id946052063
-- [A4] FDA-Approved AI Solutions in Dental Imaging: A Narrative Review. https://pmc.ncbi.nlm.nih.gov/articles/PMC12775797/
-- [A5] Pearl Second Opinion. https://hellopearl.com/products/second-opinion
-- [A6] Diagnocat products. https://diagnocat.com/en/products
-- [A7] Khalid A. et al. *BMC Oral Health*, 2026. https://doi.org/10.1186/s12903-026-08590-2
+All DOIs and URLs were checked on 19.12.2026.
+
+- [A1] N. Al-Jallad, O. Ly-Mapes, P. Hao, J. Ruan, et al., "Artificial intelligence-powered smartphone application, AICaries, improves at-home dental caries screening in children: Moderated and unmoderated usability test," *PLOS Digital Health*, vol. 1, no. 6, Art. no. e0000046, 2022, doi: 10.1371/journal.pdig.0000046.
+- [A2] J. Xiao, J. Luo, O. Ly-Mapes, T. T. Wu, et al., "Assessing a smartphone app (AICaries) that uses artificial intelligence to detect dental caries in children and provides interactive oral health education: Protocol for a design and usability testing study," *JMIR Research Protocols*, vol. 10, no. 10, Art. no. e32921, 2021, doi: 10.2196/32921.
+- [A3] DentalMonitoring, "DentalMonitoring," App Store listing. [Online]. Available: https://apps.apple.com/us/app/dentalmonitoring/id946052063 (accessed Dec. 19, 2026).
+- [A4] S. Shujaat, H. Aljadaan, H. Alrashid, A. A. Aboalela, and M. Riaz, "FDA-approved AI solutions in dental imaging: A narrative review of applications, evidence, and outlook," *International Dental Journal*, vol. 76, no. 1, Art. no. 109315, 2026, doi: 10.1016/j.identj.2025.109315.
+- [A5] Pearl, "Second Opinion," product page. [Online]. Available: https://hellopearl.com/products/second-opinion (accessed Dec. 19, 2026).
+- [A6] Diagnocat, "Products," product page. [Online]. Available: https://diagnocat.com/en/products (accessed Dec. 19, 2026).
+- [A7] A. Khalid et al., *BMC Oral Health*, 2026, doi: 10.1186/s12903-026-08590-2 (= [Lit 8] in [03-literature-review.md](03-literature-review.md)).

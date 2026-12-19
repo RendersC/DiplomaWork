@@ -31,8 +31,8 @@ test; the mapping is kept in `tests/README.md`.
 
 ## 9.3 Detection quality experiment
 
-**Question:** how well does the trained detector find caries compared with a multimodal LLM
-used zero-shot?
+**Question (RQ1, see [12](12-project-charter.md) §12.8):** how well does the trained detector find caries
+compared with a multimodal LLM used zero-shot?
 
 | Item | Definition |
 |---|---|
@@ -51,7 +51,7 @@ estimate behaviour on poorer smartphone photos (following [Lit 9]).
 
 ## 9.4 Performance experiment
 
-**Question:** does the platform meet latency and throughput requirements, and how do serving
+**Question (RQ2):** does the platform meet latency and throughput requirements, and how do serving
 choices affect them?
 
 | Item | Definition |
