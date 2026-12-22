@@ -58,6 +58,20 @@ def test_build_writes_images_and_empty_labels(tmp_path):
     assert (tmp_path / "labels" / split / f"{PATIENT_OTHER_VIEW}.txt").read_text() == ""
 
 
+def test_photo_with_invalid_box_is_excluded_not_turned_into_a_negative(tmp_path):
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as z:
+        z.writestr(f"B/test/images/{PATIENT}.jpg", b"jpg")
+        z.writestr(f"B/test/yolo/{PATIENT}.txt", "0 0.5 0.5 0.1 0.1\n0 0.3 1.49 0.2 0.3")
+        z.writestr(f"B/test/images/{PATIENT_OTHER_VIEW}.jpg", b"jpg")
+    with zipfile.ZipFile(buffer) as z:
+        rows, _ = d.make_manifest(z)
+        written = d.build(z, rows, tmp_path)
+    assert [r["file"] for r in written] == [PATIENT_OTHER_VIEW]
+    assert not list(tmp_path.rglob(f"{PATIENT}.*"))
+    assert [r["file"] for r in d.read_manifest(tmp_path / "excluded.csv")] == [PATIENT]
+
+
 # --- the committed (frozen) manifest ---
 
 def test_manifest_has_no_patient_leakage():

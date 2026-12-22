@@ -38,3 +38,6 @@ The manifest is not regenerated; a different split needs a new version of the fi
   name has neither a patient code nor a timestamp.
 - Images without a label file (or with an empty one) are treated as images without caries. The
   archive does not state this explicitly; a sample should be checked by eye.
+- Some labels have boxes outside the image (2 of the 232 label files in the published test part,
+  8 of 690 boxes). These photos are excluded when the dataset is built and are listed in
+  `excluded.csv` in the output folder, so the final counts are slightly lower than in the table.
