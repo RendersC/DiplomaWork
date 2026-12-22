@@ -125,20 +125,34 @@ def parse_label(text):
 
 
 def build(archive, rows, out):
-    """Write out/{images,labels}/{split}/ and out/data.yaml. No caries = empty label file."""
+    """Write out/{images,labels}/{split}/ and out/data.yaml. No caries = empty label file.
+
+    Some published labels have boxes outside the image. Such a photo is left out completely,
+    because dropping only its boxes would teach the model that the photo shows no caries.
+    Returns the rows that were written; the others are listed in out/excluded.csv.
+    """
     images, labels = read_archive(archive)
     out = Path(out)
+    written, excluded = [], []
     for row in rows:
         stem, split = row["file"], row["split"]
+        text = archive.read(labels[stem]).decode() if stem in labels else ""
+        try:
+            label = parse_label(text)
+        except ValueError:
+            excluded.append(row)
+            continue
+        written.append(row)
         for kind in ("images", "labels"):
             (out / kind / split).mkdir(parents=True, exist_ok=True)
         (out / "images" / split / f"{stem}.jpg").write_bytes(archive.read(images[stem]))
-        text = archive.read(labels[stem]).decode() if stem in labels else ""
-        (out / "labels" / split / f"{stem}.txt").write_text(parse_label(text))
+        (out / "labels" / split / f"{stem}.txt").write_text(label)
+    write_manifest(excluded, out / "excluded.csv")
     (out / "data.yaml").write_text(
         f"path: {out.resolve().as_posix()}\ntrain: images/train\nval: images/val\n"
         "test: images/test\nnames:\n  0: caries\n"
     )
+    return written
 
 
 def read_manifest(path=MANIFEST):
@@ -171,8 +185,9 @@ def main():
     check_md5(args.archive)
     with zipfile.ZipFile(args.archive) as archive:
         if args.command == "build":
-            rows = read_manifest()
-            build(archive, rows, args.out)
+            manifest = read_manifest()
+            rows = build(archive, manifest, args.out)
+            print("photos excluded because of invalid boxes:", len(manifest) - len(rows))
         else:
             if MANIFEST.exists():
                 raise SystemExit(f"{MANIFEST} is frozen; use a new version for a new split")
