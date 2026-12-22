@@ -42,7 +42,7 @@ compared with a multimodal LLM used zero-shot?
 | Test set | Frozen test split of dataset A (≈ 950 images); cross-dataset test on dataset B test split |
 | Box-level metrics | Precision, recall, F1 at IoU ≥ 0.5; mAP@0.5; mAP@0.5:0.95 |
 | Image-level metrics | Sensitivity, specificity, AUC for "image has caries" |
-| Confidence threshold | Chosen on the validation split to maximise F1, then fixed |
+| Confidence threshold | Chosen on the validation split to maximise F2 (recall counts more than precision, because missed caries is worse than a false alarm, interview D5), then fixed |
 | Statistics | 95% confidence intervals by bootstrap (1,000 resamples); McNemar test for image-level detector vs LLM |
 | Target | NFR-7: mAP@0.5 ≥ 0.70 and recall ≥ 0.75 on dataset A test split |
 

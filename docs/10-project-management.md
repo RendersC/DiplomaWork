@@ -81,7 +81,7 @@ for YouTrack).
 | DIP-24 | Loading, empty and failure states | Файзрахман | Not started |
 | DIP-25 | Prototype usability sessions | Файзрахман | Not started |
 | DIP-26 | Frontend end-to-end smoke tests | Файзрахман | Not started |
-| DIP-28 | PA1: problem definition and related work | Әділдабек | In progress |
+| DIP-28 | PA1: problem definition and related work | Әділдабек | Done (submitted 19.12.2026) |
 
 YouTrack is the source of truth for task state; [youtrack-tasks.csv](youtrack-tasks.csv) is the
 initial import file of 14.10.2026.
@@ -109,7 +109,7 @@ initial import file of 14.10.2026.
 | Google Colab / Kaggle GPU | Model training | Available (free tier) |
 | Gemini API key | Explanations and LLM baseline | To be obtained |
 | Server (4 vCPU, 8 GB) | Deployment and performance experiment | To be arranged by M3 |
-| Interview participants | Relevance evidence | In progress |
+| Interview participants | Relevance evidence | Done (5 interviews) |
 | Supervisor reviews | Feedback log, approvals | Weekly |
 
 ## 10.6 Next steps after pre-defense 1
