@@ -91,6 +91,12 @@ Justification: [docs/05-technology-comparison.md](docs/05-technology-comparison.
 - Diagrams: [diagrams/](diagrams/)
 - Prototype: [prototype/](prototype/)
 
+## Data attribution
+
+The detector is trained on "Annotated intraoral image dataset for dental caries detection" by
+S. M. Faizan Ahmed et al., [doi:10.5281/zenodo.14827784](https://doi.org/10.5281/zenodo.14827784),
+CC BY 4.0. Split and changes: [ml/README.md](ml/README.md).
+
 ## Repository structure
 
 ```
@@ -98,6 +104,7 @@ docs/          proposal, charter, literature review, comparisons, requirements, 
 diagrams/src   editable diagram sources (PlantUML)
 diagrams/export  rendered diagrams (PNG/SVG)
 prototype/     UI mockups of key user scenarios
+ml/            dataset split, training and evaluation of the detector
 src/backend    Django REST API (planned)
 src/frontend   React web application (planned)
 src/inference  neural network inference service (planned)
