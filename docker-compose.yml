@@ -21,16 +21,16 @@ services:
       interval: 3s
       retries: 20
 
-  minio:
-    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
-    command: server /data
+  storage: # S3-compatible; requests without a valid signature get 403
+    image: chrislusf/seaweedfs:4.59
+    command: server -dir=/data -s3 -s3.port=9000 -volume.max=0 -master.volumeSizeLimitMB=1024
     environment:
-      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY}
-      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY}
     ports: ["9000:9000"]
     volumes: [photos:/data]
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:9000/healthz"]
       interval: 3s
       retries: 20
 
@@ -47,7 +47,7 @@ services:
     command: sh -c "python manage.py migrate && python manage.py init_storage"
     depends_on:
       db: {condition: service_healthy}
-      minio: {condition: service_healthy}
+      storage: {condition: service_healthy}
 
   backend:
     <<: *backend
