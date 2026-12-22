@@ -4,7 +4,7 @@
 
 Source: S. M. Faizan Ahmed et al., "Annotated intraoral image dataset for dental caries detection",
 [doi:10.5281/zenodo.14827784](https://doi.org/10.5281/zenodo.14827784), licence CC BY 4.0.
-Changes made: new split, all classes mapped to one class `caries`. Photos are not stored in Git.
+Changes made: new split, both classes (ids 0 and 1) mapped to one class `caries`. Photos are not stored in Git.
 
 ```
 python ml/dataset_a.py build "Benchmarking Dataset.zip" data/a   # YOLO folders + data.yaml
@@ -41,3 +41,11 @@ The manifest is not regenerated; a different split needs a new version of the fi
 - Some labels have boxes outside the image (2 of the 232 label files in the published test part,
   8 of 690 boxes). These photos are excluded when the dataset is built and are listed in
   `excluded.csv` in the output folder, so the final counts are slightly lower than in the table.
+
+## Training
+
+Open [notebooks/train_colab.ipynb](notebooks/train_colab.ipynb)
+([in Colab](https://colab.research.google.com/github/RendersC/DiplomaWork/blob/DIP-16-yolo-baseline/ml/notebooks/train_colab.ipynb))
+with a T4 GPU. It downloads the dataset, trains `yolo11s` with the configuration in
+[train.py](train.py), evaluates the exported ONNX model on the validation split and saves the
+weights and `metrics_val.json` to Google Drive. Weights are not stored in Git.
