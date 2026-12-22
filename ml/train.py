@@ -48,8 +48,13 @@ def main():
 
     name = Path(args.model).stem
     run = Path(args.project).resolve() / name
+    last = run / "weights" / "last.pt"
     if args.resume:
-        YOLO(run / "weights" / "last.pt").train(resume=True)
+        import torch
+        # After the last epoch the optimizer is removed from the file: nothing to continue,
+        # only the export and the evaluation below are left.
+        if torch.load(last, map_location="cpu", weights_only=False).get("optimizer"):
+            YOLO(last).train(resume=True)
     else:
         YOLO(args.model).train(data=args.data, project=str(run.parent), name=name,
                                exist_ok=True, **CONFIG)
