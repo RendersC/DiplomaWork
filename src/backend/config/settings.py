@@ -71,12 +71,12 @@ SIMPLE_JWT = {
 }
 
 # Photos are private. "default" is used by the services inside the Docker network; "public"
-# only signs links for the browser, which reaches MinIO by another address. The host is part
+# only signs links for the browser, which reaches the storage by another address. The host is part
 # of the signature, so one address cannot serve both.
 _S3 = {
-    "bucket_name": env("MINIO_BUCKET", "photos"),
-    "access_key": env("MINIO_ACCESS_KEY", ""),
-    "secret_key": env("MINIO_SECRET_KEY", ""),
+    "bucket_name": env("S3_BUCKET", "photos"),
+    "access_key": env("S3_ACCESS_KEY", ""),
+    "secret_key": env("S3_SECRET_KEY", ""),
     "region_name": "us-east-1",
     "addressing_style": "path",
     "signature_version": "s3v4",
@@ -84,9 +84,9 @@ _S3 = {
 }
 STORAGES = {
     "default": {"BACKEND": "storages.backends.s3.S3Storage",
-                "OPTIONS": _S3 | {"endpoint_url": env("MINIO_ENDPOINT", "http://minio:9000")}},
+                "OPTIONS": _S3 | {"endpoint_url": env("S3_ENDPOINT", "http://storage:9000")}},
     "public": {"BACKEND": "storages.backends.s3.S3Storage",
-               "OPTIONS": _S3 | {"endpoint_url": env("MINIO_PUBLIC_ENDPOINT",
+               "OPTIONS": _S3 | {"endpoint_url": env("S3_PUBLIC_ENDPOINT",
                                                      "http://localhost:9000")}},
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
