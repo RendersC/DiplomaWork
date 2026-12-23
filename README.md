@@ -107,14 +107,15 @@ prototype/     UI mockups of key user scenarios
 ml/            dataset split, training and evaluation of the detector
 src/backend    Django REST API (planned)
 src/frontend   React web application (planned)
-src/inference  neural network inference service (planned)
+src/inference  neural network inference service (FastAPI + ONNX Runtime)
 tests/         automated tests and test materials
 config/        configuration examples (.env.example)
 ```
 
 ## Setup, execution and testing
 
-Will be added as soon as runnable code is available.
+Inference service: [src/inference/README.md](src/inference/README.md). Other components are not
+implemented yet.
 
 ## Workflow
 
