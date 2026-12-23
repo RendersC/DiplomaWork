@@ -98,7 +98,7 @@ docs/          proposal, charter, literature review, comparisons, requirements, 
 diagrams/src   editable diagram sources (PlantUML)
 diagrams/export  rendered diagrams (PNG/SVG)
 prototype/     UI mockups of key user scenarios
-src/backend    Django REST API (planned)
+src/backend    Django REST API and Celery worker
 src/frontend   React web application (planned)
 src/inference  neural network inference service (FastAPI + ONNX Runtime)
 tests/         automated tests and test materials
@@ -107,8 +107,16 @@ config/        configuration examples (.env.example)
 
 ## Setup, execution and testing
 
-Inference service: [src/inference/README.md](src/inference/README.md). Other components are not
-implemented yet.
+Needs Docker and a trained model in `models/best.onnx` (not in Git, see [ml/](ml/)).
+
+```
+cp config/.env.example .env      # then replace the "change-me" values
+docker compose up --build        # API: http://localhost:8000/api
+python tests/smoke/smoke.py prototype/assets/sample-teeth.jpg   # needs: pip install requests
+```
+
+Tests of the components: [src/backend/README.md](src/backend/README.md),
+[src/inference/README.md](src/inference/README.md). The web application is not implemented yet.
 
 ## Workflow
 
