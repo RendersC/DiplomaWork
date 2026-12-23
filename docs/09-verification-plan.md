@@ -25,8 +25,10 @@ test; the mapping is kept in `tests/README.md`.
 - Dataset A: Annotated intraoral image dataset (6,313 images) [Lit 6].
 - Dataset B: AlphaDent (1,320 images) [Lit 7]; caries classes merged into one class "caries"
   to match dataset A; segmentation masks converted to boxes.
-- Split: 70 / 15 / 15 (train / validation / test). Images of the same patient never appear in
-  different splits where patient IDs are available.
+- Split: 70 / 15 / 15 (train / validation / test) by patient, frozen in
+  [ml/splits/dataset_a_v1.csv](../ml/splits/dataset_a_v1.csv). The published split of dataset A is
+  not used: all 440 identified patients of its test part also occur in its train part
+  (see [ml/README.md](../ml/README.md)).
 - The **test split is frozen** before training and used only for the final evaluation.
 
 ## 9.3 Detection quality experiment
@@ -38,8 +40,8 @@ compared with a multimodal LLM used zero-shot?
 |---|---|
 | System under test | YOLO model exported to ONNX, as served by the inference service |
 | Baseline 1 | Gemini 2.5 Flash, zero-shot, asked to return caries boxes as JSON (same prompt for all images) |
-| Baseline 2 | Published result on the same dataset: YOLOv8s mAP@0.5 = 0.841 [Lit 6] |
-| Test set | Frozen test split of dataset A (≈ 950 images); cross-dataset test on dataset B test split |
+| Baseline 2 | Published result on the same dataset: YOLOv8s mAP@0.5 = 0.841 [Lit 6]; context only, its split mixes patients |
+| Test set | Frozen test split of dataset A (938 images); cross-dataset test on dataset B test split |
 | Box-level metrics | Precision, recall, F1 at IoU ≥ 0.5; mAP@0.5; mAP@0.5:0.95 |
 | Image-level metrics | Sensitivity, specificity, AUC for "image has caries" |
 | Confidence threshold | Chosen on the validation split to maximise F1, then fixed |
