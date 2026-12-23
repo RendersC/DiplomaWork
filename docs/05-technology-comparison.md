@@ -5,7 +5,7 @@ Scores: 3 = good, 2 = acceptable, 1 = weak.
 
 ## 5.1 Detection model
 
-Requirements: NFR-1 (inference ≤ 1 s per image on CPU), FR-4 (boxes with confidence),
+Requirements: NFR-1 (inference ≤ 1 s per image on CPU), FR-5 (boxes with confidence),
 training on a free cloud GPU, open licence of training tooling.
 
 | Criterion | **YOLOv8/YOLO11 (Ultralytics)** | Faster R-CNN (torchvision) | Multimodal LLM zero-shot (Gemini) |
@@ -39,7 +39,7 @@ independent deployment of the model.
 
 ## 5.3 Backend platform
 
-Requirements: FR-1 accounts, FR-6 history, admin tools, REST API, fast delivery by a team
+Requirements: FR-1 accounts, FR-9 history, admin tools, REST API, fast delivery by a team
 of two.
 
 | Criterion | **Django + Django REST Framework** | FastAPI (whole backend) | Node.js (NestJS) |
