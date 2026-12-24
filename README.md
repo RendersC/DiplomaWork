@@ -106,7 +106,7 @@ diagrams/export  rendered diagrams (PNG/SVG)
 prototype/     UI mockups of key user scenarios
 ml/            dataset split, training and evaluation of the detector
 src/backend    Django REST API and Celery worker
-src/frontend   React web application (planned)
+src/frontend   React web application
 src/inference  neural network inference service (FastAPI + ONNX Runtime)
 tests/         automated tests and test materials
 config/        configuration examples (.env.example)
@@ -123,7 +123,7 @@ python tests/smoke/smoke.py prototype/assets/sample-teeth.jpg   # needs: pip ins
 ```
 
 Tests of the components: [src/backend/README.md](src/backend/README.md),
-[src/inference/README.md](src/inference/README.md). The web application is not implemented yet.
+[src/inference/README.md](src/inference/README.md). Web application: [src/frontend/README.md](src/frontend/README.md).
 
 ## Workflow
 
