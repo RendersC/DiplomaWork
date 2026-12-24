@@ -51,3 +51,23 @@ Output:
 Checked by: scripts that resolved every DOI in Crossref/DataCite and opened every URL
 (19.12.2026); OpenAlex queries listed in 03 §3.1; review of the pull request by the other team
 member before merging.
+
+## 24.12.2026 — Frontend skeleton (DIP-18)
+
+Tool: Claude Code (Anthropic), model Claude Opus 5.6. User: Файзрахман Ә.Қ.
+
+### Prompt 1 — React screens
+
+> React [...] Залей что есть в ветку DIP-18-frontend-skeleton. Экраны: вход → согласие →
+> загрузка фото → результат с рамками.
+
+Translation: "React [...] Push what you have to the branch DIP-18-frontend-skeleton. Screens:
+login → consent → photo upload → result with boxes." (a message of the other team member, passed
+to the assistant)
+
+Output: `src/frontend`, `.github/workflows/frontend.yml`, README changes.
+
+Checked by: the assistant, with a browser script at 390 px width against the Docker Compose
+deployment with the stub model (box coordinates compared with the API, also for a rotated photo;
+the "no findings", "failed" and "processing" screens with mocked answers). Review by the team: in
+the pull request.
