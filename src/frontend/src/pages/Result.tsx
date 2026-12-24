@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getAnalysis } from "../api";
+import { ApiError, getAnalysis } from "../api";
 import type { Analysis } from "../api";
 import PhotoWithBoxes from "../PhotoWithBoxes";
 import { useApiError } from "../useApiError";
 
 const POLL_MS = 1000;
+const MAX_RETRIES = 3;
 const REJECTED: Record<string, [title: string, advice: string]> = {
   blurry: [
     "Photo is too blurry",
@@ -30,15 +31,21 @@ function AnalysisView({ id }: { id: string }) {
   useEffect(() => {
     let active = true;
     let timer: number | undefined;
+    let failures = 0;
     async function poll() {
       try {
         const latest = await getAnalysis(id);
         if (!active) return;
+        failures = 0;
         setAnalysis(latest);
         if (latest.status === "queued" || latest.status === "processing")
           timer = window.setTimeout(poll, POLL_MS);
       } catch (reason) {
-        if (active) handle(reason);
+        if (!active) return;
+        const temporary =
+          reason instanceof ApiError && (reason.status === 0 || reason.status >= 500);
+        if (temporary && ++failures <= MAX_RETRIES) timer = window.setTimeout(poll, POLL_MS);
+        else handle(reason);
       }
     }
     poll();
