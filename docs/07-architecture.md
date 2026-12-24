@@ -1,77 +1,99 @@
 # 7. Architecture and Diagrams
 
+Version of 24.12.2026 (DIP-29). It describes the implemented system; parts that do not exist yet are marked
+*planned*. Decisions with alternatives: [ADRs](adr/README.md). Which concern each view answers:
+[13](13-standards-check.md) §13.2.
+
 Editable sources (PlantUML): [diagrams/src](../diagrams/src). Rendered: [diagrams/export](../diagrams/export).
-To re-render: paste a `.puml` file into https://www.plantuml.com/plantuml or run
-`plantuml diagrams/src/*.puml`.
+To render: `plantuml -o ../export diagrams/src/*.puml`.
 
 ## 7.1 System context
 
-![System context](../diagrams/export/system-context.png)
+![system-context](../diagrams/export/system-context.png)
 
-The platform has two human actors (patient, administrator) and two external systems: the LLM
-provider used for explanations and an e-mail service. Open datasets are used only offline to
-train the model; no patient photos leave the platform except the photo sent to the LLM for
-explanation, which the user accepts in the terms (FR-2).
+- **Purpose:** the border of the system and who exchanges data with it.
+- **Elements:** patient and administrator; the dentist only sees what the patient shows. Open datasets are used
+  offline. The LLM provider is dashed: it is not connected in the MVP.
+- **Alternatives:** the first version had an e-mail service and sent the photo to the LLM. E-mail is not needed by any
+  requirement. Sending photos abroad would need a separate consent, so the plan is to send findings only.
+- **Implementation:** no outgoing connection from the platform exists in `docker-compose.yml` or the code.
 
 ## 7.2 Use cases
 
-![Use case diagram](../diagrams/export/use-case.png)
+![use-case](../diagrams/export/use-case.png)
 
-"Upload teeth photo" always includes consent, the quality check and detection, so detection
-never runs on an unusable photo (FR-4). The explanation extends the result view: if the LLM is
-unavailable, the result is still shown (NFR-5).
+- **Purpose:** what each role can do; the base for the backlog ([06](06-requirements.md) §6.6).
+- **Elements:** an upload always includes consent, the quality check and detection, so detection never runs on an
+  unusable photo (FR-4). The explanation only extends the result (NFR-5).
+- **Alternatives:** analysis without an account (FR-16) was asked for in two interviews; it is postponed, because history and
+  deletion need an owner of the data.
+- **Implementation:** done: register, log in, consent, upload, quality check, detection, result. API only: history,
+  deletion. Not started: account deletion, explanation, PDF, comparison.
 
-## 7.3 Components (draft)
+## 7.3 Components
 
-![Component diagram](../diagrams/export/component.png)
+![component](../diagrams/export/component.png)
 
-| Component | Responsibility | Requirements |
-|---|---|---|
-| Web application (React) | UI: upload, result with boxes, history, consent | FR-3, FR-6, FR-9, FR-13, NFR-11 |
-| Nginx | TLS termination, static files, routing `/api` | NFR-8 |
-| Backend API (Django + DRF) | Accounts, consent, analyses, history, admin, pre-signed URLs | FR-1, FR-2, FR-9, FR-10, FR-12, NFR-9 |
-| Analysis worker (Celery) | Runs the analysis pipeline asynchronously, retries | NFR-2, NFR-4, NFR-6 |
-| Inference service (FastAPI + ONNX Runtime) | Quality check and caries detection, stateless | FR-4, FR-5, NFR-1, NFR-7 |
-| LLM adapter | Builds the prompt from findings, calls Gemini, validates JSON | FR-7, FR-8, NFR-5 |
-| PostgreSQL | Users, consents, analyses, findings, job status | FR-9 |
-| Redis | Job queue, cache | NFR-3 |
-| MinIO | Private photo storage | NFR-9 |
+| Component | Responsibility | Requirements | Code |
+|---|---|---|---|
+| Web application (React) | Screens, polling, boxes over the photo | FR-1–FR-3, FR-6, FR-9, NFR-11, NFR-15, NFR-16 | `src/frontend` |
+| Nginx (*planned*) | HTTPS, static files, `/api` | NFR-8 | DIP-32 |
+| Backend API (Django + DRF) | Accounts, consent, analyses, signed links, admin | FR-1–FR-3, FR-9, FR-10, FR-12, FR-17, NFR-9 | `src/backend` |
+| Analysis worker (Celery) | Background analysis, retries | NFR-2, NFR-4, NFR-6 | `src/backend/analyses/tasks.py` |
+| Inference service (FastAPI + ONNX Runtime) | Quality check and detection, no state | FR-4, FR-5, NFR-1, NFR-7 | `src/inference` |
+| PostgreSQL | Users, consents, analyses, findings | FR-9 | `src/backend/*/models.py` |
+| Redis | Job queue | NFR-3, NFR-4 | `docker-compose.yml` |
+| SeaweedFS (S3) | Private photos | NFR-9 | `docker-compose.yml` |
+| LLM adapter (*after the MVP*) | Explanation from findings | FR-7, FR-8, NFR-5 | — |
 
-## 7.4 Main scenario: analysis of a photo
+- **Purpose:** the parts of the system and their connections.
+- **Alternatives:** model inside the worker ([ADR 0001](adr/0001-separate-inference-service.md)), synchronous
+  analysis ([ADR 0002](adr/0002-asynchronous-analysis.md)), other storage ([ADR 0003](adr/0003-photo-storage.md)).
 
-1. The web app sends `POST /api/analyses` with the photo (JWT required).
-2. The API validates format/size (FR-3), stores the photo in MinIO, creates an `Analysis`
-   with status `queued`, enqueues a job, returns `202` with the analysis id.
-3. The worker reads the photo and calls `POST /detect` of the inference service.
-4. The inference service runs the quality check; if the photo is unusable it returns a reason,
-   the analysis becomes `rejected` with advice (FR-4).
-5. Otherwise it returns findings `[ {box, class, confidence} ]` (FR-5); the worker stores them.
-6. The worker calls the LLM adapter with the findings as facts; the adapter validates that the
-   explanation does not add findings (FR-8). On timeout/error the analysis is completed without
-   explanation (NFR-5).
-7. The web app polls `GET /api/analyses/{id}` until `done`, then loads the photo by a
-   pre-signed URL and draws boxes (FR-6).
+## 7.4 Deployment
 
-## 7.5 Draft data model
+![deployment](../diagrams/export/deployment.png)
 
-| Entity | Main fields |
-|---|---|
-| User | id, email, password_hash, role (patient/admin), language, created_at |
-| Consent | user_id, version, accepted_at |
-| Analysis | id, user_id, image_key, status (queued/processing/done/rejected/failed), quality_reason, model_version, explanation, created_at, finished_at, timings_ms |
-| Finding | id, analysis_id, x, y, width, height, class, confidence |
+- **Purpose:** where each part runs and which ports are open; needed for data protection and the load test.
+- **Elements:** one server; every box inside it is a container. `setup` creates the tables and the photo bucket and
+  exits. The model file is mounted read-only.
+- **Alternatives:** Kubernetes would restart and scale containers across servers, but one server is enough for the target of 20
+  analyses per minute (NFR-3). A GPU server is not needed if NFR-1 is met on the CPU.
+- **Implementation:** `docker-compose.yml`; CI starts it for every pull request. Today it runs only locally and in CI;
+  the server in Kazakhstan and Nginx are planned.
 
-`model_version` and `timings_ms` are stored for every analysis so that quality and
-performance experiments (doc 09) can be reproduced from real data.
+## 7.5 Main scenario: analysis of a photo
 
-## 7.6 Draft API
+![sequence-analysis](../diagrams/export/sequence-analysis.png)
 
-| Method | Path | Description |
-|---|---|---|
-| POST | /api/auth/register, /api/auth/login, /api/auth/refresh | Accounts (JWT) |
-| POST | /api/consent | Accept terms and disclaimer |
-| POST | /api/analyses | Upload photo, create analysis (202) |
-| GET | /api/analyses | History (paginated) |
-| GET | /api/analyses/{id} | Status, findings, explanation, signed image URL |
-| DELETE | /api/analyses/{id} | Delete analysis and photo |
-| POST | /detect (internal, inference service) | Quality check + detection |
+- **Purpose:** the order of calls and what happens on errors.
+- **Elements:** the API answers before the analysis starts; the worker writes the result in one transaction; the browser loads the
+  photo directly from the storage by a signed link.
+- **Alternatives:** waiting for the result in one request, or a WebSocket ([ADR 0002](adr/0002-asynchronous-analysis.md)).
+- **Implementation:** `analyses/views.py`, `analyses/tasks.py`, `src/inference/app/main.py`,
+  `src/frontend/src/pages/Result.tsx`; tested as a whole by `tests/smoke/smoke.py`.
+
+## 7.6 Data model
+
+![er](../diagrams/export/er.png)
+
+- **Purpose:** what is stored about a user, and what must disappear on deletion.
+- **Elements:** a finding is a box in pixels of the photo. `model_version` and `timings_ms` are kept so that results of
+  different models can be told apart. The original file name is not stored, because it can contain personal data.
+- **Alternatives:** findings as JSON inside the analysis are simpler to write, but counting them for the history and
+  statistics is harder.
+- **Implementation:** `accounts/models.py`, `analyses/models.py`. Standard Django tables are not shown.
+
+## 7.7 States of an analysis
+
+![state-analysis](../diagrams/export/state-analysis.png)
+
+- **Purpose:** the contract between the worker, the API and the result screen.
+- **Elements:** `rejected` means that the photo is unusable and the user can fix it; `failed` means our error.
+- **Alternatives:** one common error state is simpler, but the user would not know whether to take a new photo.
+- **Implementation:** `Analysis.Status`; each final state has a screen in `Result.tsx` and a test in the backend.
+
+## 7.8 API
+
+The implemented API is described in [src/backend/README.md](../src/backend/README.md), the internal `/detect` in
+[08](08-prototype.md) §8.3.

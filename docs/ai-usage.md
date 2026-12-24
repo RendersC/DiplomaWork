@@ -55,3 +55,16 @@ contributors list in the GitHub sidebar may still show it until GitHub refreshes
   pull request and the supervisor's confirmation (recorded in [11](11-supervisor-feedback.md)).
 - Each member must be able to explain every part of the submission in the oral defence; a part
   that cannot be explained is graded 0 under the course rules.
+
+## Capstone Project, PA2 and the prototype (22–24.12.2026)
+
+| Item | Value |
+|---|---|
+| Tool and version | Claude Code (Anthropic), model Claude Opus 5.6 |
+| Used by | Әділдабек Н.Т.: DIP-7, DIP-15, DIP-16, DIP-17, DIP-20, DIP-29. Файзрахман Ә.Қ.: DIP-18 |
+| Parts of the work | **Code:** most of the code and tests of the dataset split, training, inference service, backend, deployment and web application was written with the assistant. **Documents:** drafts of all PA2 sections, diagrams, ADRs, estimates and the report. **Process:** pull request texts, YouTrack tasks, an automated review of pull request #22 |
+| Verification | Automated tests and CI, checks listed in [ai-log.md](ai-log.md) |
+
+Effort hours, risk probabilities and costs, the proposed LLM baseline and the AI risk level are proposals of the assistant. They become
+team decisions after the review by both members and the answers of the supervisor ([11](11-supervisor-feedback.md)). Each member must be able to
+explain the code and documents of their own tasks without the assistant.

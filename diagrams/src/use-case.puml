@@ -20,6 +20,7 @@ rectangle CariesScan {
   usecase "Get plain-language\nexplanation" as UC8
   usecase "View analysis history" as UC9
   usecase "Delete analysis" as UC10
+  usecase "Delete account" as UC15
   usecase "Download PDF report" as UC11
   usecase "Compare two analyses" as UC12
   usecase "Manage users" as UC13
@@ -31,6 +32,7 @@ Patient --> UC4
 Patient --> UC7
 Patient --> UC9
 Patient --> UC10
+Patient --> UC15
 Patient --> UC11
 Patient --> UC12
 Administrator --> UC13
