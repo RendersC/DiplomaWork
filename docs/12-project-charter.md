@@ -112,7 +112,7 @@ used only as a baseline and, later, for wording.
 
 **RQ1 (detection quality).** On intraoral photographs from open datasets, how does a YOLO
 detector trained on these datasets compare with a general multimodal LLM used zero-shot
-(Gemini 2.5 Flash) in detecting caries, at box level and at image level?
+(Gemini Flash) in detecting caries, at box level and at image level?
 
 - H1: the trained detector has higher recall and F1 than the LLM baseline. The direction comes
   from a small published study (22 images, CNN F1 88.0% vs Gemini 74.3%) [Lit 8]; we test it on
@@ -127,7 +127,7 @@ it compare with running the PyTorch model inside the worker process?
 
 | Baseline | Used for | Why this baseline |
 |---|---|---|
-| B1 — Gemini 2.5 Flash, zero-shot, fixed prompt, temperature 0 | RQ1 | It is what a patient can already use for free today ([04](04-existing-systems.md)); published evidence says it is weaker than a CNN, but on 22 images only |
+| B1 — Gemini Flash (planned: 2.5, deprecated; proposed replacement: [ADR 0005](adr/0005-llm-baseline-model.md)), zero-shot, fixed prompt, temperature 0 | RQ1 | It is what a patient can already use for free today ([04](04-existing-systems.md)); published evidence says it is weaker than a CNN, but on 22 images only |
 | B2 — published YOLOv8s result on dataset A, mAP@0.5 = 0.841 [Lit 6] | RQ1, context only | Same data, different split, so it is a reference point, not a direct comparison |
 | B3 — PyTorch model inside the Celery worker | RQ2 | The simplest design, rejected in [05](05-technology-comparison.md) §5.2; measuring it shows whether the separate service is worth its complexity |
 

@@ -55,7 +55,7 @@ the tag `pre-defense-1` (see [prior-work snapshot](docs/12-project-charter.md#12
 | Assignment | Week | Tag | Main evidence |
 |---|---|---|---|
 | PA1 Problem definition and related work | 2 | `pa1` | [12 Charter](docs/12-project-charter.md), [03 Literature review](docs/03-literature-review.md), [04](docs/04-existing-systems.md), [05](docs/05-technology-comparison.md) |
-| PA2 Project plan, requirements and design | 3 | `pa2` | planned |
+| PA2 Project plan, requirements and design | 3 | `pa2` | [06 Requirements](docs/06-requirements.md), [07 Architecture](docs/07-architecture.md), [ADRs](docs/adr/README.md), [10 Plan and risks](docs/10-project-management.md), [13 Standards check](docs/13-standards-check.md), [tests](tests/README.md) |
 | MTR Prototype demonstration | 4 | `mtr` | planned |
 | PA3 Integrated implementation | 6 | `pa3` | planned |
 | PA4 Testing and evaluation | 8 | `pa4` | planned |
@@ -72,9 +72,9 @@ AI use is disclosed in [docs/ai-usage.md](docs/ai-usage.md); key prompts are kep
 | Inference service | FastAPI + ONNX Runtime |
 | Backend | Python, Django + Django REST Framework, JWT |
 | Background jobs | Celery + Redis |
-| Storage | PostgreSQL, MinIO (S3-compatible) for photos |
+| Storage | PostgreSQL; SeaweedFS (S3-compatible) for photos |
 | Frontend | React + TypeScript (Vite) |
-| Explanations / LLM baseline | Gemini 2.5 Flash via an adapter |
+| Explanations / LLM baseline | Gemini Flash via an adapter (after the MVP; see [ADR 0005](docs/adr/0005-llm-baseline-model.md)) |
 | Deployment | Docker Compose, Nginx |
 
 Justification: [docs/05-technology-comparison.md](docs/05-technology-comparison.md).
@@ -87,6 +87,7 @@ Justification: [docs/05-technology-comparison.md](docs/05-technology-comparison.
   - [04 Existing systems](docs/04-existing-systems.md) · [05 Technology comparison](docs/05-technology-comparison.md) · [06 Requirements](docs/06-requirements.md)
   - [07 Architecture](docs/07-architecture.md) · [08 Prototype](docs/08-prototype.md) · [09 Verification plan](docs/09-verification-plan.md)
   - [10 Project management and risks](docs/10-project-management.md) · [11 Supervisor feedback](docs/11-supervisor-feedback.md) · [12 Project charter](docs/12-project-charter.md)
+  - [13 Standards check](docs/13-standards-check.md) · [Architecture decisions](docs/adr/README.md)
   - [AI usage statement](docs/ai-usage.md) · [AI prompt log](docs/ai-log.md)
 - Diagrams: [diagrams/](diagrams/)
 - Prototype: [prototype/](prototype/)

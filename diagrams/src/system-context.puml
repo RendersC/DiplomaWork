@@ -8,16 +8,14 @@ skinparam rectangle {
 }
 actor "Patient" as patient
 actor "Administrator" as admin
-actor "Dentist\n(receives PDF from patient)" as dentist
-rectangle "CariesScan platform\n\nDetects visual signs of caries on\nteeth photos and explains the result" <<system>> as sys
+actor "Dentist" as dentist
+rectangle "CariesScan platform\n\nDetects visual signs of caries on\nphotos of teeth (screening, not diagnosis)" <<system>> as sys
+rectangle "Open datasets\n(Zenodo, AlphaDent)" <<external>> as data
 rectangle "LLM provider\n(Gemini API)" <<external>> as llm
-rectangle "E-mail service\n(SMTP)" <<external>> as mail
-rectangle "Open datasets\n(Zenodo, AlphaDent)\nused offline for training" <<external>> as data
 
-patient --> sys : uploads photo,\nviews results and history
-admin --> sys : manages users,\nmonitors jobs
-sys --> llm : findings + photo ->\nplain-language explanation
-sys --> mail : registration and\npassword reset e-mails
-dentist <.. patient : shows PDF report
-data ..> sys : trained model\n(offline)
+patient --> sys : uploads a photo, views the result\nand history, deletes data
+admin --> sys : manages users,\nmonitors job statuses
+patient ..> dentist : shows the result
+data ..> sys : training and test photos\n(offline, no user data)
+sys ..> llm : after the MVP: findings -> explanation\n(only with separate consent)
 @enduml

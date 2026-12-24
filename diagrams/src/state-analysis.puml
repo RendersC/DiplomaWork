@@ -1,0 +1,16 @@
+@startuml state-analysis
+title CariesScan — States of an Analysis
+skinparam shadowing false
+skinparam defaultFontName Arial
+hide empty description
+[*] --> queued : photo accepted (202)
+queued --> processing : worker takes the job
+processing --> processing : error, retry (at most 2)
+processing --> done : photo analysed
+processing --> rejected : blurry, low resolution or damaged
+processing --> failed : error after the last retry
+done --> [*] : deleted by the user
+rejected --> [*] : deleted by the user
+failed --> [*] : deleted by the user
+note right of rejected : The screen shows the reason and advice
+@enduml
