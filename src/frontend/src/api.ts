@@ -64,7 +64,11 @@ async function authorized<T>(path: string, init: RequestInit = {}): Promise<T> {
   let response = await attempt();
   if (response.status === 401) {
     const renewed = await post("/auth/refresh", { refresh: sessionStorage.getItem("refresh") });
-    if (renewed.status === 401) logout();
+    // 400: a parallel request has already logged out, so there was no refresh token to send.
+    if (renewed.status === 401 || renewed.status === 400) {
+      logout();
+      throw new ApiError(401, "Please log in again.");
+    }
     sessionStorage.setItem("access", (await read<{ access: string }>(renewed)).access);
     response = await attempt();
   }
