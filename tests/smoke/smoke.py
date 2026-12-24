@@ -2,6 +2,7 @@
 
     python tests/smoke/smoke.py prototype/assets/sample-teeth.jpg
 """
+import secrets
 import sys
 import time
 import uuid
@@ -13,7 +14,10 @@ API = "http://localhost:8000/api"
 
 def main(photo):
     session = requests.Session()
-    account = {"email": f"smoke-{uuid.uuid4().hex}@example.com", "password": uuid.uuid4().hex}
+    # Not a second uuid: two hex strings often look alike, and the backend refuses a password
+    # that is similar to the e-mail.
+    account = {"email": f"smoke-{uuid.uuid4().hex}@example.com",
+               "password": secrets.token_urlsafe(24)}
     for _ in range(60):
         try:
             session.get(f"{API}/analyses", timeout=5)
