@@ -7,14 +7,16 @@ export type Finding = {
   confidence: number;
 };
 
-export type Analysis = {
+export type HistoryItem = {
   id: string;
   status: "queued" | "processing" | "done" | "rejected" | "failed";
   quality_reason: string;
   created_at: string;
   photo_url: string;
-  findings: Finding[];
+  findings_count: number;
 };
+
+export type Analysis = HistoryItem & { findings: Finding[] };
 
 export class ApiError extends Error {
   status: number;
@@ -91,6 +93,10 @@ export async function register(email: string, password: string) {
 export const getConsent = () => authorized<{ accepted: boolean }>("/consent");
 export const acceptConsent = () => authorized("/consent", { method: "POST" });
 export const getAnalysis = (id: string) => authorized<Analysis>(`/analyses/${id}`);
+export const deleteAnalysis = (id: string) =>
+  authorized(`/analyses/${id}`, { method: "DELETE" });
+export const getHistory = (page: number) =>
+  authorized<{ results: HistoryItem[]; next: string | null }>(`/analyses?page=${page}`);
 
 export function uploadPhoto(photo: File) {
   const body = new FormData();
