@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ApiError, getAnalysis } from "../api";
 import type { Analysis } from "../api";
+import DeleteAnalysis from "../DeleteAnalysis";
+import { formatDate } from "../formatDate";
 import PhotoWithBoxes from "../PhotoWithBoxes";
 import { useApiError } from "../useApiError";
 
@@ -64,6 +66,15 @@ function AnalysisView({ id }: { id: string }) {
         <p>Looking for signs of caries. This usually takes a few seconds.</p>
       </div>
     );
+  return (
+    <>
+      <Outcome analysis={analysis} />
+      <DeleteAnalysis id={id} />
+    </>
+  );
+}
+
+function Outcome({ analysis }: { analysis: Analysis }) {
   if (analysis.status === "failed")
     return <Problem title="The analysis failed" text="This is our error. Please try again." />;
   if (analysis.status === "rejected") {
@@ -89,10 +100,9 @@ function Problem({ title, badge, text }: { title: string; badge?: string; text: 
 
 function Findings({ analysis }: { analysis: Analysis }) {
   const { findings } = analysis;
-  const date = new Date(analysis.created_at).toLocaleDateString("en-GB", { dateStyle: "medium" });
   return (
     <div className="card">
-      <h2>Result · {date}</h2>
+      <h2>Result · {formatDate(analysis.created_at)}</h2>
       {findings.length > 0 ? (
         <>
           <span className="badge warn">
