@@ -13,7 +13,7 @@ Mapping between the requirements ([docs/06-requirements.md](../docs/06-requireme
 | FR-2 | `test_403_before_consent`; smoke. Content of the consent text | API; E2E | passes; content planned (DIP-30) |
 | FR-3 | `test_wrong_files_are_refused` | API | passes |
 | FR-4 | `test_unusable_photo_is_rejected_without_detection`, `test_unusable_photo_is_rejected_with_a_reason`. Rate on 50 unusable / 50 good photos | Inference, API; experiment | passes; rate planned (DIP-33) |
-| FR-5 | `test_box_is_returned_in_photo_pixels`, `test_findings_are_stored_and_returned`; smoke | Inference, API | passes with a stub model |
+| FR-5 | `test_box_is_returned_in_photo_pixels`, `test_findings_are_stored_and_returned`; smoke | Inference, API | passes with a stub model (CI) and with the trained model (laptop) |
 | FR-6 | Boxes drawn at returned coordinates, summary text | E2E (Playwright) | planned (DIP-26) |
 | FR-8 (Should) | Explanation never reports caries when there are 0 findings | Unit | after the MVP |
 | FR-9 | `test_other_users_analyses_are_invisible`, `test_history_is_newest_first`. Screen | API; E2E | passes; E2E planned (DIP-26) |

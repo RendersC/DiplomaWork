@@ -96,7 +96,7 @@ State on 24.12.2026.
 | Rank | Item | Requirements | Task | Sprint | State |
 |---|---|---|---|---|---|
 | 1 | Dataset A with a patient-level split | NFR-7 | DIP-15 | 2 | Done |
-| 2 | Trained detector exported to ONNX | FR-5, NFR-7 | DIP-16 | 2 | In progress |
+| 2 | Trained detector exported to ONNX | FR-5, NFR-7 | DIP-16 | 2 | Done; weak on front photos |
 | 3 | Inference service with a photo quality check | FR-4, FR-5, NFR-1 | DIP-20 | 2 | Done; threshold provisional |
 | 4 | Accounts, consent, upload, background analysis, history and deletion (API), deployment | FR-1, FR-2, FR-3, FR-9, FR-10, NFR-4, NFR-6, NFR-9, NFR-13, NFR-14 | DIP-17 | 2 | Done |
 | 5 | Screens: login, consent, upload, result | FR-1, FR-2, FR-3, FR-6, NFR-11, NFR-15 | DIP-18 | 2 | Done |

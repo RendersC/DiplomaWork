@@ -157,3 +157,13 @@ Output: the contribution table in [ai-usage.md](ai-usage.md) and in the PA2 repo
 updated task states in [10](10-project-management.md).
 
 Checked by: Git history and pull requests. Both members still have to confirm the table.
+
+### Prompt 2
+
+> PR 17 проверил и смерджил [...] Посчитай precision и recall по ракурсам на validation и допиши это ограничение в ml/README.md и отчёт.
+
+Translation: "I checked and merged PR 17 [...] Calculate precision and recall for each view on validation and add this limitation to
+ml/README.md and the report." (a message of the other team member)
+
+Output: results of the first model and the limitation in the documents and the report; four random validation photos for the demo.
+Checked by: counts from the manifest; one run of the model on the four photos. Metrics for each view are not done yet.

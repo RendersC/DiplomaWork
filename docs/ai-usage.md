@@ -74,7 +74,7 @@ Compiled on 26.12.2026 from the Git history, pull requests and project records; 
 | Topic, scope and target users | Chosen by both members | Chosen by both members |
 | Research and documents (October 2026, with AI drafting) | Proposal, literature review, technology comparison, requirements, architecture | Relevance evidence, notes of five interviews, comparison of systems, prototype, verification plan |
 | Implementation (with AI) | Tasks for dataset split, training, inference service, backend and deployment | Web application: main scenario, history and deletion |
-| Work outside the assistant | Started the training in Colab with own account and Google Drive; approved the merge of #22 and #25; contact with the supervisor | Reported the random failure of the smoke test; merged #15, #16, #18–#21 and #23 |
+| Work outside the assistant | Started the training in Colab with own account and Google Drive; approved the merge of #22 and #25; contact with the supervisor | Reported the random failure of the smoke test; merged #15–#21 and #23 |
 
 Effort hours, risk probabilities and costs, the proposed LLM baseline and the AI risk level are proposals of the assistant. They become
 team decisions after the review by both members and the answers of the supervisor ([11](11-supervisor-feedback.md)). Each member must be able to
