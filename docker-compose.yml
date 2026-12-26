@@ -7,6 +7,7 @@ x-backend: &backend
 services:
   db:
     image: postgres:17-alpine
+    restart: unless-stopped
     env_file: .env
     volumes: [db:/var/lib/postgresql/data]
     healthcheck:
@@ -16,6 +17,7 @@ services:
 
   redis:
     image: redis:7-alpine
+    restart: unless-stopped
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 3s
@@ -23,6 +25,7 @@ services:
 
   storage: # S3-compatible; requests without a valid signature get 403
     image: chrislusf/seaweedfs:4.59
+    restart: unless-stopped
     command: server -dir=/data -s3 -s3.port=9000 -volume.max=0 -master.volumeSizeLimitMB=1024
     environment:
       AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
