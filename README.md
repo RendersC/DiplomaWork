@@ -40,11 +40,11 @@ Full statement: [docs/01-project-proposal.md](docs/01-project-proposal.md).
 analysis history, user accounts, evaluation of detection quality and performance.
 **Out of scope:** clinical diagnosis, X-ray / CBCT analysis, treatment planning, mobile apps.
 
-**Current status (19.12.2026, Capstone Project PA1):** analysis and design are complete
-(pre-defense 1, tag `pre-defense-1`); the project charter with the MVP for the course, success
-criteria, research questions and baselines is in [docs/12-project-charter.md](docs/12-project-charter.md).
-Application code is not implemented yet; implementation starts with the MTR vertical slice
-(dataset → model → `/detect` → upload → result).
+**Current status (26.12.2026):** the main scenario works end to end: register → consent → photo
+upload → result with boxes, plus history and deletion. The first detector is trained; metrics on the
+validation split and their limits are in [ml/README.md](ml/README.md). On front-view photos the
+detector is weak: only 24 of 885 front photos in the training split have caries labels. Not done yet:
+final evaluation on the test split, LLM explanation, Nginx with HTTPS.
 
 ## Capstone Project course (CP 2026)
 
@@ -114,12 +114,20 @@ config/        configuration examples (.env.example)
 
 ## Setup, execution and testing
 
-Needs Docker and a trained model in `models/best.onnx` (not in Git, see [ml/](ml/)).
+Needs Docker, Node.js 24 and a trained model in `models/best.onnx` (not in Git, see [ml/](ml/)).
 
 ```
 cp config/.env.example .env      # then replace the "change-me" values
 docker compose up --build        # API: http://localhost:8000/api
 python tests/smoke/smoke.py prototype/assets/sample-teeth.jpg   # needs: pip install requests
+```
+
+Web application, in a second terminal:
+
+```
+cd src/frontend
+npm ci
+npm run dev                      # http://localhost:5173
 ```
 
 Tests of the components: [src/backend/README.md](src/backend/README.md),

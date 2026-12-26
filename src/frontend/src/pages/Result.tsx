@@ -9,6 +9,7 @@ import { useApiError } from "../useApiError";
 
 const POLL_MS = 1000;
 const MAX_RETRIES = 3;
+const SLOW_MS = 20_000;
 const REJECTED: Record<string, [title: string, advice: string]> = {
   blurry: [
     "Photo is too blurry",
@@ -29,6 +30,12 @@ export default function Result() {
 function AnalysisView({ id }: { id: string }) {
   const { error, handle } = useApiError();
   const [analysis, setAnalysis] = useState<Analysis>();
+  const [slow, setSlow] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), SLOW_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -63,7 +70,11 @@ function AnalysisView({ id }: { id: string }) {
       <div className="card centered" role="status">
         <h2>Analysing your photo</h2>
         <div className="spinner" />
-        <p>Looking for signs of caries. This usually takes a few seconds.</p>
+        <p>
+          {slow
+            ? "This takes longer than usual. You can leave this page: the result will be in History."
+            : "Looking for signs of caries. This usually takes a few seconds."}
+        </p>
       </div>
     );
   return (
