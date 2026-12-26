@@ -70,7 +70,7 @@ for YouTrack).
 | Task | Title | Responsible | State (24.12.2026) |
 |---|---|---|---|
 | DIP-15 | Prepare datasets in common YOLO format (dataset B moved to DIP-34) | Әділдабек | Done |
-| DIP-16 | Train first YOLO baseline | Әділдабек | In progress |
+| DIP-16 | Train first YOLO baseline | Әділдабек | Model done; metrics for each view to do |
 | DIP-17 | Backend skeleton with auth and CI | Әділдабек | Done |
 | DIP-18 | Frontend skeleton | Файзрахман | Done |
 | DIP-19 | LLM baseline experiment script | Файзрахман | To do |
@@ -109,7 +109,7 @@ estimates of the team, not measurements.
 | ID | Risk | Probability | Impact | Cost if it happens, KZT | Exposure, KZT | Owner | Response | Status |
 |---|---|---|---|---|---|---|---|---|
 | R1 | Open datasets do not represent smartphone photos; quality is lower for real users | High, 60% | High | 24 h = 63,100 | 37,900 | Файзрахман | Reduce: second dataset and blur/brightness tests (DIP-34); photo tips; report the difference openly | Open |
-| R2 | The model does not reach NFR-7 on the test split | Low, 10% | High | 40 h = 105,100 | 10,500 | Әділдабек | Reduce: larger model or image size. Interim validation mAP@0.5 is about 0.90, so the probability was lowered from medium | Open |
+| R2 | The model does not reach NFR-7 on the test split | Low, 10% | High | 40 h = 105,100 | 10,500 | Әділдабек | Reduce: larger model or image size. Validation mAP@0.5 is 0.900, so the probability was lowered from medium | Open |
 | R3 | Free Colab sessions stop during training | High, 70% | Low | 6 h = 15,800 | 11,000 | Әділдабек | Reduce: archive and checkpoints on Google Drive, training continues after a restart; Kaggle as a reserve | **Occurred** 22–24.12 |
 | R4 | The LLM is withdrawn, changed or costs more | High, 50% | Low | 6 h + 20 USD = 25,000 | 12,500 | Файзрахман | Reduce: fix the model and store raw answers; limit 20 USD; the MVP does not depend on it | **Occurred**: Gemini 2.5 Flash deprecated, ADR 0005 |
 | R5 | A user takes the result for a diagnosis | Medium, 30% | High | 16 h = 42,100 | 12,600 | Файзрахман | Reduce: notice on the consent and result screens, wording shown to a dentist, NFR-16 | Open |
@@ -145,12 +145,13 @@ YouTrack are used free of charge.
 | Interview participants | Relevance evidence | Done (5 interviews) |
 | Supervisor reviews | Feedback log, approvals | Weekly |
 
-## 10.6 State on 24.12.2026
+## 10.6 State on 26.12.2026
 
-- **Done:** dataset split, inference service, backend with deployment, four screens of the web application; CI runs tests and
+- **Done:** dataset split, inference service, backend with deployment, web application with history and deletion, first trained model; CI runs tests and
   the main scenario with a stub model on every pull request.
-- **In progress:** training of the first model (stopped by Colab after 53 of 60 epochs, continues from the checkpoint), PA2, MTR.
-- **Next:** main scenario with the trained model; MTR demo; then sprint 3.
+- **In progress:** PA2, MTR, metrics of the model for each view.
+- **Known problem:** the model misses visible caries on a front photo ([ml/README.md](../ml/README.md)).
+- **Next:** MTR demo; then sprint 3.
 
 ## 10.7 Effort estimate
 

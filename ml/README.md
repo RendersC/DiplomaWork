@@ -45,7 +45,7 @@ The manifest is not regenerated; a different split needs a new version of the fi
 ## Training
 
 Open [notebooks/train_colab.ipynb](notebooks/train_colab.ipynb)
-([in Colab](https://colab.research.google.com/github/RendersC/DiplomaWork/blob/DIP-16-yolo-baseline/ml/notebooks/train_colab.ipynb))
+([in Colab](https://colab.research.google.com/github/RendersC/DiplomaWork/blob/main/ml/notebooks/train_colab.ipynb))
 with a T4 GPU. It downloads the dataset, trains `yolo11s` with the configuration in
 [train.py](train.py), evaluates the exported ONNX model on the validation split and saves the
 weights and `metrics_val.json` to Google Drive. Weights are not stored in Git.
@@ -67,6 +67,20 @@ version `sha256:3d1fb3326d2b`. 931 photos, 1,001 labelled boxes, IoU 0.5.
 | 0.25 | 0.741 | 0.923 |
 | 0.40 | 0.793 | 0.872 |
 | 0.50 | 0.826 | 0.835 |
+
+**Limitation: the angle of the photo.** Caries is labelled mostly on photos of the chewing surfaces:
+
+| View | Train: photos with caries | Validation: photos with caries |
+|---|---|---|
+| lower jaw | 777 of 874 | 167 of 188 |
+| upper jaw | 575 of 878 | 120 of 187 |
+| right side | 73 of 880 | 16 of 186 |
+| left side | 65 of 876 | 8 of 186 |
+| front | 24 of 885 | 8 of 187 |
+
+(Counts of the manifest, before the exclusion of photos with invalid boxes.) The total mAP says little about front and side
+photos. On `prototype/assets/sample-teeth.jpg`, a front photo with visible cavities, the model finds nothing (highest
+confidence 0.05). Found by Файзрахман Ә.Қ. in the review of #17. Metrics for each view are not calculated yet.
 
 The threshold is **0.18**, chosen by the highest F2 as planned in docs/09 §9.3: about 3 of 10 marked regions are
 false alarms, and 6 of 100 labelled regions are missed. These numbers were also used to choose the
