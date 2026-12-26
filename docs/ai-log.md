@@ -167,3 +167,11 @@ ml/README.md and the report." (a message of the other team member)
 
 Output: results of the first model and the limitation in the documents and the report; four random validation photos for the demo.
 Checked by: counts from the manifest; one run of the model on the four photos. Metrics for each view are not done yet.
+
+## 26.12.2026 — MTR report (DIP-37)
+
+Tool: Claude Code (Anthropic), model Claude Opus 5.6. User: Әділдабек Н.Т.
+
+Prompt: a message of the other team member, "Отчёт MTR уже пишешь?" ("Are you already writing the MTR report?"), after the
+request of 24.12.2026 to do the rest. Output: the MTR report, the burndown chart and its script; an automated review and the merge of #26.
+Checked by: dates of the merges and estimates in [10](10-project-management.md). Both members have to read the report.
