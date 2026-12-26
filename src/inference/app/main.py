@@ -21,7 +21,7 @@ SIGNATURES = (b"\xff\xd8\xff", b"\x89PNG\r\n\x1a\n")
 async def lifespan(app):
     # The service must not start without a model, so errors are not caught here.
     app.state.detector = Detector(os.environ.get("MODEL_PATH", "/models/best.onnx"),
-                                  float(os.environ.get("CONFIDENCE_THRESHOLD", "0.25")))
+                                  float(os.environ.get("CONFIDENCE_THRESHOLD", "0.18")))
     yield
 
 

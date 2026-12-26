@@ -24,7 +24,7 @@ The model is not in Git; it is produced by the training in `ml/`.
 | Variable | Default | Meaning |
 |---|---|---|
 | `MODEL_PATH` | `/models/best.onnx` | YOLO model exported to ONNX, one class |
-| `CONFIDENCE_THRESHOLD` | `0.25` | To be chosen on the validation split in favour of recall |
+| `CONFIDENCE_THRESHOLD` | `0.18` | Highest F2 on the validation split, see [ml/README.md](../../ml/README.md) |
 
 ## Responses
 
