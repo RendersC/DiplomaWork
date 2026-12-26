@@ -56,7 +56,7 @@ contributors list in the GitHub sidebar may still show it until GitHub refreshes
 - Each member must be able to explain every part of the submission in the oral defence; a part
   that cannot be explained is graded 0 under the course rules.
 
-## Capstone Project, PA2 and the prototype (22–24.12.2026)
+## Capstone Project, PA2 and the prototype (22–26.12.2026)
 
 | Item | Value |
 |---|---|
