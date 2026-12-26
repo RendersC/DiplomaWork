@@ -62,7 +62,7 @@ contributors list in the GitHub sidebar may still show it until GitHub refreshes
 |---|---|
 | Tool and version | Claude Code (Anthropic), model Claude Opus 5.6 |
 | Used by | Әділдабек Н.Т.: DIP-7, DIP-15, DIP-16, DIP-17, DIP-20, DIP-29. Файзрахман Ә.Қ.: DIP-18, DIP-31 |
-| Parts of the work | **Code:** most of the code and tests of the dataset split, training, inference service, backend, deployment and web application was written with the assistant. **Documents:** drafts of all PA2 sections, diagrams, ADRs, estimates and the report. **Process:** pull request texts, YouTrack tasks, automated reviews of pull requests #22 and #25; the comments of Файзрахман Ә.Қ. in #16, #18, #19, #21 and #23 were also written with the assistant |
+| Parts of the work | **Code:** most of the code and tests of the dataset split, training, inference service, backend, deployment and web application was written with the assistant. **Documents:** drafts of all PA2 sections, diagrams, ADRs, estimates and the report. **Process:** pull request texts, YouTrack tasks, automated reviews of pull requests #22 and #25 |
 | Verification | Automated tests and CI, checks listed in [ai-log.md](ai-log.md) |
 
 ### Contribution of the members
