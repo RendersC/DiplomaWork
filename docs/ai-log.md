@@ -52,33 +52,22 @@ Checked by: scripts that resolved every DOI in Crossref/DataCite and opened ever
 (19.12.2026); OpenAlex queries listed in 03 §3.1; review of the pull request by the other team
 member before merging.
 
-After the merge the assistant also created the tag `pa1`, uploaded the report and the repository
-link to Moodle at the user's request, and closed DIP-28.
+## 24.12.2026 — Frontend skeleton (DIP-18)
 
-## 22.12.2026 — Project check, dataset split and training (DIP-15, DIP-16)
+Tool: Claude Code (Anthropic), model Claude Opus 5.6. User: Файзрахман Ә.Қ.
 
-Tool: Claude Code (Anthropic), model Claude Opus 5.6. User: Әділдабек Н.Т.
+### Prompt 1 — React screens
 
-### Prompt 1
+> React [...] Залей что есть в ветку DIP-18-frontend-skeleton. Экраны: вход → согласие →
+> загрузка фото → результат с рамками.
 
-> так проанализируй проект все ли нормально идет нету ли ошибок
+Translation: "React [...] Push what you have to the branch DIP-18-frontend-skeleton. Screens:
+login → consent → photo upload → result with boxes." (a message of the other team member, passed
+to the assistant)
 
-Translation: "Analyse the project: is everything going well, are there any errors?"
+Output: `src/frontend`, `.github/workflows/frontend.yml`, README changes.
 
-Output: a list of inconsistencies between the documents and a plan until 27.12.2026.
-
-### Prompt 2
-
-> да начинай
-
-Translation: "Yes, start" (answer to the proposal to begin with DIP-15 and DIP-16).
-
-Output:
-- `ml/dataset_a.py`, the frozen manifest `ml/splits/dataset_a_v1.csv`, `ml/train.py`,
-  `ml/notebooks/train_colab.ipynb`, tests, `ml/README.md`.
-- The finding that the published split of dataset A mixes patients, and the change in
-  [09](09-verification-plan.md) §9.2 that follows from it.
-
-Checked by: automated tests; file names of the whole archive (patient overlap); the 232 label
-files of the published test part (invalid boxes); a trial run of training, ONNX export and
-evaluation on 34 real photos. The full training had not been run at that point.
+Checked by: the assistant, with a browser script at 390 px width against the Docker Compose
+deployment with the stub model (box coordinates compared with the API, also for a rotated photo;
+the "no findings", "failed" and "processing" screens with mocked answers). Review by the team: in
+the pull request.

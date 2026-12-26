@@ -1,0 +1,39 @@
+name: backend
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: python manage.py makemigrations --check
+        env:
+          DJANGO_SETTINGS_MODULE: config.test_settings
+      - run: python -m pytest -q --cov=accounts --cov=analyses --cov=config --cov-fail-under=70
+
+  deployment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install onnx numpy requests
+      - run: |
+          cp config/.env.example .env
+          mkdir -p models && python tests/smoke/stub_model.py models/best.onnx
+      - run: docker compose up --build --detach
+      - run: python tests/smoke/smoke.py prototype/assets/sample-teeth.jpg
+      - if: failure()
+        run: docker compose ps --all && docker compose logs --tail 80
