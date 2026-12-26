@@ -9,6 +9,7 @@ data/
 datasets/
 *.pt
 *.onnx
+models/
 runs/
 
 # Python

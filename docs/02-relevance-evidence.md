@@ -94,7 +94,9 @@ New findings not covered by the assumptions:
   may be used for model training (P4).
 - **Taking photos.** Back teeth are hard to photograph (P2); one photo cannot show all surfaces (D4).
 
-### Proposed changes to requirements (to be decided with the supervisor)
+### Proposed changes to requirements
+
+Added to [06-requirements.md](06-requirements.md) on 22.12.2026; confirmation by the supervisor is pending.
 
 | Finding | Proposed change |
 |---|---|

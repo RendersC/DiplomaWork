@@ -49,3 +49,25 @@ Open [notebooks/train_colab.ipynb](notebooks/train_colab.ipynb)
 with a T4 GPU. It downloads the dataset, trains `yolo11s` with the configuration in
 [train.py](train.py), evaluates the exported ONNX model on the validation split and saves the
 weights and `metrics_val.json` to Google Drive. Weights are not stored in Git.
+
+### First model, 26.12.2026 (validation split only)
+
+`yolo11s`, 640 px, 60 epochs, continued from checkpoints after Colab disconnects. File `best.onnx`, 37.9 MB,
+version `sha256:3d1fb3326d2b`. 931 photos, 1,001 labelled boxes, IoU 0.5.
+
+| Metric | Value |
+|---|---|
+| mAP@0.5 | 0.900 |
+| mAP@0.5:0.95 | 0.711 |
+
+| Confidence threshold | Precision | Recall |
+|---|---|---|
+| 0.10 | 0.647 | 0.961 |
+| **0.18 (highest F2, 0.883)** | **0.709** | **0.940** |
+| 0.25 | 0.741 | 0.923 |
+| 0.40 | 0.793 | 0.872 |
+| 0.50 | 0.826 | 0.835 |
+
+The threshold is **0.18**, chosen by the highest F2 as planned in docs/09 §9.3: about 3 of 10 marked regions are
+false alarms, and 6 of 100 labelled regions are missed. These numbers were also used to choose the
+model and the threshold, so they are optimistic. The test split has not been used yet (DIP-35).
