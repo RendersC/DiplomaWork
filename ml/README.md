@@ -4,7 +4,7 @@
 
 Source: S. M. Faizan Ahmed et al., "Annotated intraoral image dataset for dental caries detection",
 [doi:10.5281/zenodo.14827784](https://doi.org/10.5281/zenodo.14827784), licence CC BY 4.0.
-Changes made: new split, all classes mapped to one class `caries`. Photos are not stored in Git.
+Changes made: new split, both classes (ids 0 and 1) mapped to one class `caries`. Photos are not stored in Git.
 
 ```
 python ml/dataset_a.py build "Benchmarking Dataset.zip" data/a   # YOLO folders + data.yaml
@@ -41,3 +41,33 @@ The manifest is not regenerated; a different split needs a new version of the fi
 - Some labels have boxes outside the image (2 of the 232 label files in the published test part,
   8 of 690 boxes). These photos are excluded when the dataset is built and are listed in
   `excluded.csv` in the output folder, so the final counts are slightly lower than in the table.
+
+## Training
+
+Open [notebooks/train_colab.ipynb](notebooks/train_colab.ipynb)
+([in Colab](https://colab.research.google.com/github/RendersC/DiplomaWork/blob/DIP-16-yolo-baseline/ml/notebooks/train_colab.ipynb))
+with a T4 GPU. It downloads the dataset, trains `yolo11s` with the configuration in
+[train.py](train.py), evaluates the exported ONNX model on the validation split and saves the
+weights and `metrics_val.json` to Google Drive. Weights are not stored in Git.
+
+### First model, 26.12.2026 (validation split only)
+
+`yolo11s`, 640 px, 60 epochs, continued from checkpoints after Colab disconnects. File `best.onnx`, 37.9 MB,
+version `sha256:3d1fb3326d2b`. 931 photos, 1,001 labelled boxes, IoU 0.5.
+
+| Metric | Value |
+|---|---|
+| mAP@0.5 | 0.900 |
+| mAP@0.5:0.95 | 0.711 |
+
+| Confidence threshold | Precision | Recall |
+|---|---|---|
+| 0.10 | 0.647 | 0.961 |
+| **0.18 (highest F2, 0.883)** | **0.709** | **0.940** |
+| 0.25 | 0.741 | 0.923 |
+| 0.40 | 0.793 | 0.872 |
+| 0.50 | 0.826 | 0.835 |
+
+The threshold is **0.18**, chosen by the highest F2 as planned in docs/09 §9.3: about 3 of 10 marked regions are
+false alarms, and 6 of 100 labelled regions are missed. These numbers were also used to choose the
+model and the threshold, so they are optimistic. The test split has not been used yet (DIP-35).
