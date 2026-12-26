@@ -52,6 +52,47 @@ Checked by: scripts that resolved every DOI in Crossref/DataCite and opened ever
 (19.12.2026); OpenAlex queries listed in 03 §3.1; review of the pull request by the other team
 member before merging.
 
+## 22.12.2026 — Project check, dataset split and training (DIP-15, DIP-16)
+
+Tool: Claude Code (Anthropic), model Claude Opus 5.6. User: Әділдабек Н.Т.
+
+### Prompt 1
+
+> так проанализируй проект все ли нормально идет нету ли ошибок
+
+Translation: "Analyse the project: is everything going well, are there any errors?"
+
+Output: a list of inconsistencies between the documents and a plan until 27.12.2026.
+
+### Prompt 2
+
+> да начинай
+
+Translation: "Yes, start" (answer to the proposal to begin with DIP-15 and DIP-16).
+
+Output:
+- `ml/dataset_a.py`, the frozen manifest `ml/splits/dataset_a_v1.csv`, `ml/train.py`,
+  `ml/notebooks/train_colab.ipynb`, tests, `ml/README.md`.
+- The finding that the published split of dataset A mixes patients, and the change in
+  [09](09-verification-plan.md) §9.2 that follows from it.
+
+Checked by: automated tests; file names of the whole archive (patient overlap); the 232 label
+files of the published test part (invalid boxes); a trial run of training, ONNX export and
+evaluation on 34 real photos. The full training had not been run at that point.
+
+### Prompt 3
+
+> да продолжай
+
+Translation: "Yes, continue" (answer to the proposal to build the inference service and the backend and to correct the
+documents).
+
+Output: `src/inference` (DIP-20); `src/backend`, `docker-compose.yml`, `tests/smoke` (DIP-17); corrections of the
+requirements (DIP-7).
+
+Checked by: 14 tests of the inference service and a comparison with the Ultralytics library on 2 images; 23 backend tests;
+the smoke test on the whole deployment in CI. The self-check comments in the pull requests were also written with the assistant.
+
 ## 24.12.2026 — Frontend skeleton (DIP-18)
 
 Tool: Claude Code (Anthropic), model Claude Opus 5.6. User: Файзрахман Ә.Қ.
@@ -71,3 +112,48 @@ Checked by: the assistant, with a browser script at 390 px width against the Doc
 deployment with the stub model (box coordinates compared with the API, also for a rotated photo;
 the "no findings", "failed" and "processing" screens with mocked answers). Review by the team: in
 the pull request.
+
+## 24.12.2026 — PA2 (DIP-29) and the smoke test (DIP-17)
+
+Tool: Claude Code (Anthropic), model Claude Opus 5.6. User: Әділдабек Н.Т.
+
+### Prompt 1
+
+> tests/smoke/smoke.py иногда падает на регистрации (у меня 7 отказов из 30). Случайный пароль получается слишком похожим
+> на email. Сам backend исправен, поправить нужно только тест.
+
+Translation: "tests/smoke/smoke.py sometimes fails at registration (7 refusals of 30 for me). The random password is too similar
+to the e-mail. The backend is fine, only the test needs a fix." (a message of the other team member)
+
+Output: the fix in pull request #23. Checked by: 10,000 generated pairs, none refused.
+
+### Prompt 2
+
+> Алиханау сообщение отправил, а училке все завтра покажу а остальное сам сделай
+
+Translation: "I sent the message to Alikhan, tomorrow I will show everything to the teacher, do the rest yourself."
+
+Output:
+- An automated review of pull request #22, marked as such in the comment, and its merge.
+- PA2: backlog and requirement changes in [06](06-requirements.md); [07](07-architecture.md) with four new and three updated diagrams;
+  [ADRs](adr/README.md); [13](13-standards-check.md); effort estimate, sprint plan and risk register in
+  [10](10-project-management.md); test mapping in `tests/README.md`; the PA2 report (Word); YouTrack tasks DIP-29–DIP-40.
+
+Checked by: the texts of the three laws were read in Adilet; the prices, the exchange rate and the Gemini deprecation notice were read on the pages cited in the
+documents; diagrams and test names were compared with the code; sums were calculated by a script.
+**Not checked by a person yet:** effort, probabilities and costs of risks are proposals of the assistant and have to be reviewed by both members.
+
+## 26.12.2026 — Contributions in PA2 (DIP-29) and review of pull request #25
+
+Tool: Claude Code (Anthropic), model Claude Opus 5.6. User: Әділдабек Н.Т.
+
+### Prompt 1
+
+> сам распредели и напиши в док, а остальное сам проверь
+
+Translation: "Distribute it [the contribution of the members] yourself and write it in the document, and check the rest yourself."
+
+Output: the contribution table in [ai-usage.md](ai-usage.md) and in the PA2 report; an automated review and the merge of #25;
+updated task states in [10](10-project-management.md).
+
+Checked by: Git history and pull requests. Both members still have to confirm the table.

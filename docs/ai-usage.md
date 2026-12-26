@@ -55,3 +55,27 @@ contributors list in the GitHub sidebar may still show it until GitHub refreshes
   pull request and the supervisor's confirmation (recorded in [11](11-supervisor-feedback.md)).
 - Each member must be able to explain every part of the submission in the oral defence; a part
   that cannot be explained is graded 0 under the course rules.
+
+## Capstone Project, PA2 and the prototype (22–26.12.2026)
+
+| Item | Value |
+|---|---|
+| Tool and version | Claude Code (Anthropic), model Claude Opus 5.6 |
+| Used by | Әділдабек Н.Т.: DIP-7, DIP-15, DIP-16, DIP-17, DIP-20, DIP-29. Файзрахман Ә.Қ.: DIP-18, DIP-31 |
+| Parts of the work | **Code:** most of the code and tests of the dataset split, training, inference service, backend, deployment and web application was written with the assistant. **Documents:** drafts of all PA2 sections, diagrams, ADRs, estimates and the report. **Process:** pull request texts, YouTrack tasks, automated reviews of pull requests #22 and #25 |
+| Verification | Automated tests and CI, checks listed in [ai-log.md](ai-log.md) |
+
+### Contribution of the members
+
+Compiled on 26.12.2026 from the Git history, pull requests and project records; both members have to confirm it.
+
+| Area | Әділдабек Н.Т. | Файзрахман Ә.Қ. |
+|---|---|---|
+| Topic, scope and target users | Chosen by both members | Chosen by both members |
+| Research and documents (October 2026, with AI drafting) | Proposal, literature review, technology comparison, requirements, architecture | Relevance evidence, notes of five interviews, comparison of systems, prototype, verification plan |
+| Implementation (with AI) | Tasks for dataset split, training, inference service, backend and deployment | Web application: main scenario, history and deletion |
+| Work outside the assistant | Started the training in Colab with own account and Google Drive; approved the merge of #22 and #25; contact with the supervisor | Reported the random failure of the smoke test; merged #15, #16, #18–#21 and #23 |
+
+Effort hours, risk probabilities and costs, the proposed LLM baseline and the AI risk level are proposals of the assistant. They become
+team decisions after the review by both members and the answers of the supervisor ([11](11-supervisor-feedback.md)). Each member must be able to
+explain the code and documents of their own tasks without the assistant.

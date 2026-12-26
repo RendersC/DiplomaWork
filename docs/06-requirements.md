@@ -20,7 +20,7 @@ team assumption (A).
 | ID | Requirement | Priority | Source | Acceptance criterion |
 |---|---|---|---|---|
 | FR-1 | The user can register and log in with e-mail and password | M | A | A new account can log in; protected endpoints return 401 without a valid token |
-| FR-2 | The user must accept terms and a disclaimer ("screening, not diagnosis") before the first analysis | M | L [13], E, U (D6, P1–P4) | Analysis endpoint returns 403 until consent is recorded; consent date stored; the consent screen states how long photos are kept and that they are not used for training |
+| FR-2 | The user must accept terms and a disclaimer ("screening, not diagnosis") before the first analysis | M | L [13], E, U (D6, P1–P4) | Analysis endpoint returns 403 until consent is recorded; consent date and version stored; the consent screen states the operator, the data collected, how long photos are kept, that they are not used for training, and whether data go to third parties or abroad ([13](13-standards-check.md) §13.3) |
 | FR-3 | The user can upload a JPEG/PNG photo of teeth up to 10 MB | M | E | Valid files are accepted; other formats and > 10 MB are rejected with a clear message |
 | FR-4 | The system checks photo quality (resolution, blur, teeth visible) and rejects unusable photos with advice | M | L [1, 9, 12], U (D4, P2) | The upload screen shows tips for frontal, upper and lower views; on a test set of 50 unusable photos ≥ 80% are rejected; on 50 good photos ≤ 10% are rejected |
 | FR-5 | The system detects caries regions and returns boxes with confidence scores | M | L [6] | Response contains a list of findings (box, class, confidence); model meets NFR-7 |
@@ -35,6 +35,7 @@ team assumption (A).
 | FR-14 | The user can compare two analyses over time | C | E | Two selected analyses are shown side by side with finding counts |
 | FR-15 | One analysis can include several photos (views) | C | U (D4) | Findings are shown for each photo of the analysis |
 | FR-16 | A guest can analyse a photo without an account; the result is not saved | C | U (P1, P4) | The result is shown without login; no record or photo remains afterwards |
+| FR-17 | The user can delete the account with all data | M | Law [13 §13.3] | After deletion the user cannot log in; the account, consents, analyses and photos are removed |
 
 ## 6.3 Non-functional requirements
 
@@ -55,27 +56,59 @@ team assumption (A).
 | NFR-13 | Maintainability | Automated tests | M | Backend test coverage ≥ 70%; tests run in CI on every pull request |
 | NFR-14 | Portability | One-command deployment | M | `docker compose up` starts all services on a clean machine |
 | NFR-15 | Ethics | Disclaimer on every result page | M | Result page contains the "not a diagnosis" notice |
+| NFR-16 | Transparency | The user is told that the result is produced by AI, and what its measured quality and limits are | M | The consent and result screens say that AI is used; the consent screen shows recall and precision measured on the test split |
 
 **Changes of 22.12.2026.** Interview results (02 §2.5) were added to FR-2, FR-4, FR-6, FR-10 and
 NFR-7, and as new *Could* requirements FR-15 and FR-16. FR-8 and NFR-5 changed from *Must* to
 *Should*: they only make sense together with the LLM explanation (FR-7), which is a *Should*
 and comes after the MVP. The changes need the supervisor's confirmation ([11](11-supervisor-feedback.md)).
 
+**Changes of 24.12.2026.** The check of national requirements ([13](13-standards-check.md) §13.3) extended FR-2 and added
+FR-17 and NFR-16. These changes also need the supervisor's confirmation.
+
 ## 6.4 Constraints
 
 - Only open datasets with licences allowing research use are used for training.
 - Budget for the LLM API: free tier / ≤ 20 USD for the whole project.
 - Model training only on free cloud GPUs (Google Colab / Kaggle).
+- Personal data are stored in Kazakhstan ([13](13-standards-check.md) §13.3).
 - The system is not a medical device and must not present diagnoses.
 
 ## 6.5 Traceability (requirements → components)
 
 | Requirement | Component |
 |---|---|
-| FR-1, FR-2, FR-9, FR-10, FR-12 | Backend API (Django) |
+| FR-1, FR-2, FR-9, FR-10, FR-12, FR-17 | Backend API (Django) |
 | FR-3, FR-4 | Backend API + Inference service (quality check) |
 | FR-5, NFR-1, NFR-7 | Inference service (YOLO/ONNX) |
-| FR-6, FR-13, NFR-11 | Web application (React) |
+| FR-6, FR-13, NFR-11, NFR-15, NFR-16 | Web application (React) |
 | FR-7, FR-8, NFR-5 | Worker + LLM adapter |
 | NFR-2, NFR-3, NFR-4, NFR-6 | Worker queue (Celery/Redis) |
-| NFR-9 | Object storage (MinIO) + Backend |
+| NFR-9 | Photo storage (SeaweedFS, S3) + Backend |
+
+## 6.6 Product backlog
+
+Ordered by priority: first what the main scenario cannot work without, then legal and quality requirements,
+then experiments, then *Should* and *Could*. Estimates per task and sprints are in
+[10](10-project-management.md) §10.7. Tests are listed in [tests/README.md](../tests/README.md).
+State on 24.12.2026.
+
+| Rank | Item | Requirements | Task | Sprint | State |
+|---|---|---|---|---|---|
+| 1 | Dataset A with a patient-level split | NFR-7 | DIP-15 | 2 | Done |
+| 2 | Trained detector exported to ONNX | FR-5, NFR-7 | DIP-16 | 2 | In progress |
+| 3 | Inference service with a photo quality check | FR-4, FR-5, NFR-1 | DIP-20 | 2 | Done; threshold provisional |
+| 4 | Accounts, consent, upload, background analysis, history and deletion (API), deployment | FR-1, FR-2, FR-3, FR-9, FR-10, NFR-4, NFR-6, NFR-9, NFR-13, NFR-14 | DIP-17 | 2 | Done |
+| 5 | Screens: login, consent, upload, result | FR-1, FR-2, FR-3, FR-6, NFR-11, NFR-15 | DIP-18 | 2 | Done |
+| 6 | Consent content, information about AI, account deletion | FR-2, FR-17, NFR-16 | DIP-30 | 3 | To do |
+| 7 | History and deletion screens | FR-9, FR-10 | DIP-31 | 3 | Done (26.12) |
+| 8 | HTTPS, secret scan, security checklist | NFR-8, NFR-10, NFR-14 | DIP-32 | 3 | To do |
+| 9 | E2E tests of the main scenarios | FR-6, NFR-11, NFR-15 | DIP-26 | 3 | To do |
+| 10 | Quality check on 50 + 50 photos; check of unlabelled photos | FR-4, NFR-7 | DIP-33 | 3 | To do |
+| 11 | Detector against the LLM baseline | NFR-7 | DIP-19, DIP-35 | 5 | To do |
+| 12 | Load tests | NFR-1, NFR-2, NFR-3, NFR-4 | DIP-36 | 5 | To do |
+| 13 | Second dataset and robustness | NFR-7 | DIP-34 | 4, 5 | To do |
+| 14 | Usability test | NFR-12 | DIP-25 | 6 | To do |
+| 15 | LLM explanation | FR-7, FR-8, NFR-5 | — | After the MVP | Not planned in the course |
+| 16 | Statistics for the administrator, two languages | FR-12, FR-13 | — | After the MVP | FR-12 partly: list of users and job statuses |
+| 17 | PDF, comparison, several photos, guest analysis | FR-11, FR-14, FR-15, FR-16 | — | After the course | Not planned |

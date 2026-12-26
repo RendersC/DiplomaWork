@@ -1,34 +1,34 @@
 @startuml component
-title CariesScan — Component Diagram (draft)
+title CariesScan — Component Diagram
 skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam componentStyle rectangle
-
-node "Browser" {
-  [Web application\n(React + TypeScript)] as web
+skinparam component {
+  BackgroundColor<<planned>> #F2F2F2
+  BorderStyle<<planned>> dashed
 }
-node "Docker host" {
-  [Nginx\nreverse proxy, static files] as nginx
-  [Backend API\n(Django + DRF)] as api
-  [Analysis worker\n(Celery)] as worker
-  [Inference service\n(FastAPI + ONNX Runtime, YOLO)] as inf
-  [LLM adapter\n(module of worker)] as adapter
-  database "PostgreSQL\nusers, analyses,\nfindings, jobs" as db
-  database "Redis\nqueue, cache" as redis
-  database "MinIO\nphotos (private)" as s3
-}
+component "Web application\n(React + TypeScript)\nsrc/frontend" as web
+component "Nginx: HTTPS, static files,\nrouting of /api" <<planned>> as nginx
+component "Backend API\n(Django + DRF)\nsrc/backend" as api
+component "Analysis worker\n(Celery)\nsrc/backend/analyses/tasks.py" as worker
+component "Inference service\n(FastAPI + ONNX Runtime)\nsrc/inference" as inf
+component "LLM adapter" <<planned>> as adapter
+database "PostgreSQL\nusers, consents,\nanalyses, findings" as db
+queue "Redis\njob queue" as redis
+database "SeaweedFS (S3)\nprivate photos" as s3
 cloud "Gemini API" as gemini
 
 web --> nginx : HTTPS
-nginx --> api : /api (REST, JWT)
+nginx --> api : REST, JWT
 api --> db : ORM
-api --> s3 : store photo,\npre-signed URLs
-api --> redis : enqueue job
-worker --> redis : consume job
-worker --> s3 : read photo
-worker --> inf : POST /detect\n(REST)
-worker --> adapter
-adapter --> gemini : findings + photo\n-> explanation (JSON)
-worker --> db : save findings,\njob status
-web ..> s3 : load image via\npre-signed URL
+api --> s3 : stores the photo,\nsigns links (15 min)
+api --> redis : adds a job
+worker <-- redis : takes a job
+worker --> s3 : reads the photo
+worker --> inf : POST /detect
+worker --> db : findings, status
+web ..> s3 : loads the photo\nby the signed link
+worker ..> adapter
+adapter ..> gemini
+note bottom of adapter : After the MVP (FR-7)
 @enduml

@@ -1,0 +1,46 @@
+@startuml sequence-analysis
+title CariesScan — Analysis of a Photo (main scenario)
+skinparam shadowing false
+skinparam defaultFontName Arial
+actor Patient as p
+participant "Web application" as web
+participant "Backend API" as api
+database "PostgreSQL" as db
+database "Photo storage" as s3
+queue "Redis" as q
+participant "Worker" as w
+participant "Inference service" as inf
+
+p -> web : chooses a photo
+web -> api : POST /api/analyses (JWT, photo)
+alt no consent
+  api --> web : 403
+else wrong format or larger than 10 MB
+  api --> web : 400
+else valid
+  api -> s3 : save photo
+  api -> db : Analysis (queued)
+  api -> q : job
+  api --> web : 202 {id}
+end
+q -> w : job
+w -> db : processing
+w -> s3 : read photo
+w -> inf : POST /detect
+alt unusable photo
+  inf --> w : quality.ok = false, reason
+  w -> db : rejected, reason
+else analysed
+  inf --> w : findings, model_version
+  w -> db : done, findings (one transaction)
+else error or timeout (30 s)
+  w -> q : retry, at most 2 times
+  w -> db : failed after the last attempt
+end
+loop every second until the job is finished
+  web -> api : GET /api/analyses/{id}
+  api --> web : status, findings, signed link
+end
+web -> s3 : GET photo (link valid 15 min)
+web --> p : photo with boxes and the disclaimer
+@enduml

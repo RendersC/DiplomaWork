@@ -1,27 +1,33 @@
 # Tests
 
-Automated tests will be added together with the code. This file keeps the mapping between
-*Must* requirements ([docs/06-requirements.md](../docs/06-requirements.md)) and the tests that
-verify them ([docs/09-verification-plan.md](../docs/09-verification-plan.md)).
+Mapping between the requirements ([docs/06-requirements.md](../docs/06-requirements.md)) and the tests that verify them
+([docs/09-verification-plan.md](../docs/09-verification-plan.md)). State on 24.12.2026.
 
-| Requirement | Planned test | Type | Status |
+- **Backend:** `src/backend/tests/test_api.py`; **inference:** `src/inference/tests/`; **data and training:** `ml/tests/`.
+- **Smoke:** `tests/smoke/smoke.py`, the main scenario on the full Docker Compose deployment. In CI it runs with a stub model
+  that always returns one box, so it checks the platform, not the detection quality.
+
+| Requirement | Test | Type | Status |
 |---|---|---|---|
-| FR-1 | Register, log in, 401 without token | API | planned |
-| FR-2 | Analysis returns 403 before consent | API | planned |
-| FR-3 | Reject unsupported format and > 10 MB | API | planned |
-| FR-4 | Quality check on 50 unusable / 50 good photos | Inference | planned |
-| FR-5 | `/detect` returns findings schema on fixed images | Inference | planned |
-| FR-6 | Boxes drawn at returned coordinates | E2E (Playwright) | planned |
-| FR-8 (Should) | Explanation never reports caries when there are 0 findings | Unit | planned |
-| FR-9 | History shows only own analyses | API | planned |
-| FR-10 | Delete removes record and stored image | API | planned |
-| NFR-1, NFR-2, NFR-4 | Latency under load | Load (Locust) | planned |
-| NFR-5 (Should) | Result returned when LLM is down | Fault injection | planned |
-| NFR-7 | mAP@0.5 and recall on frozen test split | Experiment | planned |
-| NFR-8 | Passwords stored as hashes, expired token returns 401, `check --deploy` without errors | API, security checklist | planned |
-| NFR-9 | Unsigned image URL returns 403 | API | planned |
-| NFR-10 | No secrets in repository | gitleaks (CI) | planned |
-| NFR-11 | Key scenarios at 390 px | E2E (Playwright) | planned |
-| NFR-13 | CI runs the tests on every pull request; backend coverage at least 70% | CI | planned |
-| NFR-14 | `docker compose up` on a clean machine | Manual | planned |
-| NFR-15 | Disclaimer on result page | E2E | planned |
+| FR-1 | `test_401_without_a_token`, `test_401_with_an_expired_token`, `test_email_is_unique_and_case_does_not_matter`; smoke | API | passes |
+| FR-2 | `test_403_before_consent`; smoke. Content of the consent text | API; E2E | passes; content planned (DIP-30) |
+| FR-3 | `test_wrong_files_are_refused` | API | passes |
+| FR-4 | `test_unusable_photo_is_rejected_without_detection`, `test_unusable_photo_is_rejected_with_a_reason`. Rate on 50 unusable / 50 good photos | Inference, API; experiment | passes; rate planned (DIP-33) |
+| FR-5 | `test_box_is_returned_in_photo_pixels`, `test_findings_are_stored_and_returned`; smoke | Inference, API | passes with a stub model |
+| FR-6 | Boxes drawn at returned coordinates, summary text | E2E (Playwright) | planned (DIP-26) |
+| FR-8 (Should) | Explanation never reports caries when there are 0 findings | Unit | after the MVP |
+| FR-9 | `test_other_users_analyses_are_invisible`, `test_history_is_newest_first`. Screen | API; E2E | passes; E2E planned (DIP-26) |
+| FR-10 | `test_delete_removes_the_record_and_the_photo`; smoke. Screen | API; E2E | passes; E2E planned (DIP-26) |
+| FR-17 | Deleting the account removes consents, analyses and photos; log in fails | API | planned (DIP-30) |
+| NFR-1, NFR-2, NFR-3, NFR-4 | Latency and throughput under load | Load (Locust) | planned (DIP-36) |
+| NFR-5 (Should) | Result returned when the LLM is down | Fault injection | after the MVP |
+| NFR-6 (Should) | `test_failed_job_is_retried_twice_and_reported`, `test_nothing_is_left_when_the_queue_is_down` | API | passes |
+| NFR-7 | mAP@0.5 and recall on the frozen test split; `test_manifest_has_no_patient_leakage` | Experiment; unit | split passes; experiment planned (DIP-35) |
+| NFR-8 | `test_password_is_hashed_and_not_returned`, `test_401_with_an_expired_token`. HTTPS, `check --deploy` | API; checklist | passes; checklist planned (DIP-32) |
+| NFR-9 | `test_photo_link_is_signed_and_expires`; smoke: unsigned link returns 403 | API | passes |
+| NFR-10 | No secrets in the repository | gitleaks (CI) | planned (DIP-32) |
+| NFR-11 | Key scenarios at 390 px | E2E (Playwright) | planned (DIP-26) |
+| NFR-13 | CI on every pull request; the backend job fails below 70% coverage | CI | passes |
+| NFR-14 | Smoke test starts `docker compose up` in CI. Clean machine with the README only | CI; manual | passes in CI; manual planned (DIP-40) |
+| NFR-15 | Disclaimer on the result page | E2E | planned (DIP-26) |
+| NFR-16 | AI notice and measured quality on the screens | E2E | planned (DIP-30) |
