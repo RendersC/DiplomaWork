@@ -75,16 +75,16 @@ for YouTrack).
 | DIP-18 | Frontend skeleton | Файзрахман | Done |
 | DIP-19 | LLM baseline experiment script | Файзрахман | To do |
 | DIP-20 | Inference service with `/detect` | Әділдабек | Done |
-| DIP-21 | Photo capture guidance in React | Файзрахман | To do |
-| DIP-22 | Photo upload validation in React | Файзрахман | To do |
-| DIP-23 | Non-diagnostic disclaimer in the results UI | Файзрахман | To do |
-| DIP-24 | Loading, empty and failure states | Файзрахман | To do |
+| DIP-21 | Photo capture guidance in React | Файзрахман | Mostly done in #22; tips for upper and lower views missing |
+| DIP-22 | Photo upload validation in React | Файзрахман | Partly: file type in the browser, size and content on the server |
+| DIP-23 | Non-diagnostic disclaimer in the results UI | Файзрахман | Done in #22 |
+| DIP-24 | Loading, empty and failure states | Файзрахман | Done in #22 |
 | DIP-25 | Prototype usability sessions | Файзрахман | To do |
 | DIP-26 | Frontend end-to-end smoke tests | Файзрахман | To do |
 | DIP-28 | PA1: problem definition and related work | Әділдабек | Done (submitted 19.12.2026) |
 | DIP-29 | PA2: project plan, requirements and design | Әділдабек | In progress |
 | DIP-30 | Consent content under KZ law and account deletion | Әділдабек | To do |
-| DIP-31 | History and deletion screens | Файзрахман | To do |
+| DIP-31 | History and deletion screens | Файзрахман | Done (26.12) |
 | DIP-32 | Nginx, HTTPS, gitleaks and security checklist | Әділдабек | To do |
 | DIP-33 | Photo quality check on 50+50 photos and check of unlabelled photos | Файзрахман | To do |
 | DIP-34 | Dataset B (AlphaDent) conversion and robustness check (RQ3) | Файзрахман | To do |
@@ -155,8 +155,9 @@ YouTrack are used free of charge.
 ## 10.7 Effort estimate
 
 Hours, three-point estimate: optimistic / most likely / pessimistic (O / M / P); expected = (O + 4M + P) / 6.
-The estimate was made on 24.12.2026, so for finished tasks it is not a forecast. **Actual hours have not been recorded so far**;
-each member enters them in YouTrack, and they are compared with this table in the MTR report.
+The estimate was made on 24.12.2026, so for finished tasks it is not a forecast. The hours of DIP-21–DIP-24 are included in DIP-18.
+**Actual hours have not been recorded so far** and cannot be reconstructed reliably; from sprint 3
+each member enters them in YouTrack, and they are compared with this table.
 
 | Sprint | Task | Work | Owner | O / M / P | Expected | Depends on |
 |---|---|---|---|---|---|---|

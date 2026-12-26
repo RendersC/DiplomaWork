@@ -101,7 +101,7 @@ State on 24.12.2026.
 | 4 | Accounts, consent, upload, background analysis, history and deletion (API), deployment | FR-1, FR-2, FR-3, FR-9, FR-10, NFR-4, NFR-6, NFR-9, NFR-13, NFR-14 | DIP-17 | 2 | Done |
 | 5 | Screens: login, consent, upload, result | FR-1, FR-2, FR-3, FR-6, NFR-11, NFR-15 | DIP-18 | 2 | Done |
 | 6 | Consent content, information about AI, account deletion | FR-2, FR-17, NFR-16 | DIP-30 | 3 | To do |
-| 7 | History and deletion screens | FR-9, FR-10 | DIP-31 | 3 | To do |
+| 7 | History and deletion screens | FR-9, FR-10 | DIP-31 | 3 | Done (26.12) |
 | 8 | HTTPS, secret scan, security checklist | NFR-8, NFR-10, NFR-14 | DIP-32 | 3 | To do |
 | 9 | E2E tests of the main scenarios | FR-6, NFR-11, NFR-15 | DIP-26 | 3 | To do |
 | 10 | Quality check on 50 + 50 photos; check of unlabelled photos | FR-4, NFR-7 | DIP-33 | 3 | To do |
