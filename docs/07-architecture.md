@@ -27,8 +27,8 @@ To render: `plantuml -o ../export diagrams/src/*.puml`.
   unusable photo (FR-4). The explanation only extends the result (NFR-5).
 - **Alternatives:** analysis without an account (FR-16) was asked for in two interviews; it is postponed, because history and
   deletion need an owner of the data.
-- **Implementation:** done: register, log in, consent, upload, quality check, detection, result. API only: history,
-  deletion. Not started: account deletion, explanation, PDF, comparison.
+- **Implementation:** done: register, log in, consent, upload, quality check, detection, result, history, deletion.
+  Not started: account deletion, explanation, PDF, comparison.
 
 ## 7.3 Components
 

@@ -16,8 +16,8 @@ Mapping between the requirements ([docs/06-requirements.md](../docs/06-requireme
 | FR-5 | `test_box_is_returned_in_photo_pixels`, `test_findings_are_stored_and_returned`; smoke | Inference, API | passes with a stub model |
 | FR-6 | Boxes drawn at returned coordinates, summary text | E2E (Playwright) | planned (DIP-26) |
 | FR-8 (Should) | Explanation never reports caries when there are 0 findings | Unit | after the MVP |
-| FR-9 | `test_other_users_analyses_are_invisible`, `test_history_is_newest_first`. Screen | API; E2E | passes; screen planned (DIP-31) |
-| FR-10 | `test_delete_removes_the_record_and_the_photo`; smoke | API | passes; screen planned (DIP-31) |
+| FR-9 | `test_other_users_analyses_are_invisible`, `test_history_is_newest_first`. Screen | API; E2E | passes; E2E planned (DIP-26) |
+| FR-10 | `test_delete_removes_the_record_and_the_photo`; smoke. Screen | API; E2E | passes; E2E planned (DIP-26) |
 | FR-17 | Deleting the account removes consents, analyses and photos; log in fails | API | planned (DIP-30) |
 | NFR-1, NFR-2, NFR-3, NFR-4 | Latency and throughput under load | Load (Locust) | planned (DIP-36) |
 | NFR-5 (Should) | Result returned when the LLM is down | Fault injection | after the MVP |

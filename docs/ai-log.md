@@ -142,3 +142,18 @@ Output:
 Checked by: the texts of the three laws were read in Adilet; the prices, the exchange rate and the Gemini deprecation notice were read on the pages cited in the
 documents; diagrams and test names were compared with the code; sums were calculated by a script.
 **Not checked by a person yet:** effort, probabilities and costs of risks are proposals of the assistant and have to be reviewed by both members.
+
+## 26.12.2026 — Contributions in PA2 (DIP-29) and review of pull request #25
+
+Tool: Claude Code (Anthropic), model Claude Opus 5.6. User: Әділдабек Н.Т.
+
+### Prompt 1
+
+> сам распредели и напиши в док, а остальное сам проверь
+
+Translation: "Distribute it [the contribution of the members] yourself and write it in the document, and check the rest yourself."
+
+Output: the contribution table in [ai-usage.md](ai-usage.md) and in the PA2 report; an automated review and the merge of #25;
+updated task states in [10](10-project-management.md).
+
+Checked by: Git history and pull requests. Both members still have to confirm the table.
