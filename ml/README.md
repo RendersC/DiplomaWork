@@ -80,7 +80,25 @@ version `sha256:3d1fb3326d2b`. 931 photos, 1,001 labelled boxes, IoU 0.5.
 
 (Counts of the manifest, before the exclusion of photos with invalid boxes.) The total mAP says little about front and side
 photos. On `prototype/assets/sample-teeth.jpg`, a front photo with visible cavities, the model finds nothing (highest
-confidence 0.05). Found by Файзрахман Ә.Қ. in the review of #17. Metrics for each view are not calculated yet.
+confidence 0.05). Found by Файзрахман Ә.Қ. in the review of #17.
+
+Metrics for each view at the threshold 0.18, IoU 0.5 ([metrics_val_views.json](metrics_val_views.json), made by
+`eval_views.py` with the detector code of the inference service):
+
+| View | Photos | Labelled boxes | Correct / found | Precision | Recall | Photos without caries but with findings |
+|---|---|---|---|---|---|---|
+| lower jaw | 188 | 580 | 554 / 728 | 0.761 | 0.955 | 14 of 21 |
+| upper jaw | 187 | 387 | 362 / 546 | 0.663 | 0.935 | 33 of 67 |
+| right side | 185 | 19 | 14 / 23 | 0.609 | 0.737 | 5 of 170 |
+| left side | 185 | 8 | 5 / 24 | 0.208 | 0.625 | 14 of 178 |
+| front | 186 | 7 | 4 / 7 | 0.571 | 0.571 | 3 of 179 |
+| **total** | 931 | 1,001 | 939 / 1,328 | 0.707 | 0.938 | 69 of 615 |
+
+- 97% of the labelled boxes are on upper and lower jaw photos. Front and side photos have 34 boxes in total, so their
+  numbers are too uncertain for a conclusion.
+- On upper and lower jaw photos without caries the model often reports a finding (47 of 88 photos): the price of the low
+  threshold.
+- The total differs slightly from the Ultralytics result (0.709 / 0.940), because the image preparation is not identical.
 
 The threshold is **0.18**, chosen by the highest F2 as planned in docs/09 §9.3: about 3 of 10 marked regions are
 false alarms, and 6 of 100 labelled regions are missed. These numbers were also used to choose the

@@ -1,0 +1,68 @@
+{
+  "split": "val",
+  "model_version": "sha256:3d1fb3326d2b",
+  "threshold": 0.18,
+  "iou": 0.5,
+  "views": {
+    "lower": {
+      "photos": 188,
+      "photos_with_caries": 167,
+      "boxes": 580,
+      "found": 728,
+      "correct": 554,
+      "precision": 0.761,
+      "recall": 0.955,
+      "healthy_photos_with_findings": 14
+    },
+    "upper": {
+      "photos": 187,
+      "photos_with_caries": 120,
+      "boxes": 387,
+      "found": 546,
+      "correct": 362,
+      "precision": 0.663,
+      "recall": 0.935,
+      "healthy_photos_with_findings": 33
+    },
+    "right": {
+      "photos": 185,
+      "photos_with_caries": 15,
+      "boxes": 19,
+      "found": 23,
+      "correct": 14,
+      "precision": 0.609,
+      "recall": 0.737,
+      "healthy_photos_with_findings": 5
+    },
+    "left": {
+      "photos": 185,
+      "photos_with_caries": 7,
+      "boxes": 8,
+      "found": 24,
+      "correct": 5,
+      "precision": 0.208,
+      "recall": 0.625,
+      "healthy_photos_with_findings": 14
+    },
+    "frontal": {
+      "photos": 186,
+      "photos_with_caries": 7,
+      "boxes": 7,
+      "found": 7,
+      "correct": 4,
+      "precision": 0.571,
+      "recall": 0.571,
+      "healthy_photos_with_findings": 3
+    }
+  },
+  "total": {
+    "photos": 931,
+    "photos_with_caries": 316,
+    "boxes": 1001,
+    "found": 1328,
+    "correct": 939,
+    "precision": 0.707,
+    "recall": 0.938,
+    "healthy_photos_with_findings": 69
+  }
+}

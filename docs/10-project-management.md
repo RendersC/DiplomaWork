@@ -70,7 +70,7 @@ for YouTrack).
 | Task | Title | Responsible | State (24.12.2026) |
 |---|---|---|---|
 | DIP-15 | Prepare datasets in common YOLO format (dataset B moved to DIP-34) | Әділдабек | Done |
-| DIP-16 | Train first YOLO baseline | Әділдабек | Model done; metrics for each view to do |
+| DIP-16 | Train first YOLO baseline | Әділдабек | Done |
 | DIP-17 | Backend skeleton with auth and CI | Әділдабек | Done |
 | DIP-18 | Frontend skeleton | Файзрахман | Done |
 | DIP-19 | LLM baseline experiment script | Файзрахман | To do |
@@ -82,7 +82,7 @@ for YouTrack).
 | DIP-25 | Prototype usability sessions | Файзрахман | To do |
 | DIP-26 | Frontend end-to-end smoke tests | Файзрахман | To do |
 | DIP-28 | PA1: problem definition and related work | Әділдабек | Done (submitted 19.12.2026) |
-| DIP-29 | PA2: project plan, requirements and design | Әділдабек | In progress |
+| DIP-29 | PA2: project plan, requirements and design | Әділдабек | Done |
 | DIP-30 | Consent content under KZ law and account deletion | Әділдабек | To do |
 | DIP-31 | History and deletion screens | Файзрахман | Done (26.12) |
 | DIP-32 | Nginx, HTTPS, gitleaks and security checklist | Әділдабек | To do |
@@ -145,11 +145,11 @@ YouTrack are used free of charge.
 | Interview participants | Relevance evidence | Done (5 interviews) |
 | Supervisor reviews | Feedback log, approvals | Weekly |
 
-## 10.6 State on 26.12.2026
+## 10.6 State on 27.12.2026
 
 - **Done:** dataset split, inference service, backend with deployment, web application with history and deletion, first trained model; CI runs tests and
   the main scenario with a stub model on every pull request.
-- **In progress:** PA2, MTR, metrics of the model for each view.
+- **In progress:** MTR.
 - **Known problem:** the model misses visible caries on a front photo ([ml/README.md](../ml/README.md)).
 - **Next:** MTR demo; then sprint 3.
 
