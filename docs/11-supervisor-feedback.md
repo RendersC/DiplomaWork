@@ -10,9 +10,9 @@ team's decision and the change that addressed it (commit or pull request).
 | 1 | 24.10.2026 | All pre-defense 1 deliverables (repository, YouTrack, report) | The deliverables were reviewed and accepted; no further changes requested for pre-defense 1. | Proceed with submission. | — | Closed |
 | 2 | 24.10.2026 | UX prototype: user-flow figure in the report (Appendix B) | The prototype user-flow figure is not readable: it was rotated and scaled down to fit one page. | Split the flow into two figures (part 1: S1, S3; part 2: S2, S4, S5) shown without rotation; keep them in the repository. | `prototype/flow/user-flow-1.png`, `prototype/flow/user-flow-2.png` (DIP-12 pull request) | Done |
 
-## Questions for the supervisor (PA2, asked on 25.12.2026)
+## Questions for the supervisor (PA2, state on 27.12.2026)
 
-No answer has been received yet. Answers and changes are added to the table above.
+These questions have not been asked yet; they will be discussed at the next class. Answers and changes are added to the table above.
 
 | # | Question | Where |
 |---|---|---|
