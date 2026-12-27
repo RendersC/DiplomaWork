@@ -17,7 +17,8 @@ plan = [(date(2026, 12, 14), 0), (date(2026, 12, 20), 14.5), (date(2026, 12, 27)
 done = [(date(2026, 12, 14), 0), (date(2026, 12, 19), 14.5),   # DIP-28
         (date(2026, 12, 23), 32.6),                            # DIP-15, DIP-17, DIP-20
         (date(2026, 12, 24), 14.7),                            # DIP-18
-        (date(2026, 12, 26), 17.0)]                            # DIP-16, DIP-31
+        (date(2026, 12, 26), 17.0),                            # DIP-16, DIP-31
+        (date(2026, 12, 27), 16.5)]                            # DIP-29
 
 
 def remaining(steps):
@@ -32,7 +33,7 @@ fig, ax = plt.subplots(figsize=(7.2, 3), dpi=200)
 ax.plot(*remaining(plan), color="#8a8f98", ls="--", marker="o", ms=3, label="Plan (end of sprint)")
 x, y = remaining(done)
 ax.step(x, y, where="post", color="#1f4fbf", lw=2, label="Actual (merged tasks)")
-ax.annotate(f"{y[-1]:.1f} h on 26 Dec", (x[-1], y[-1]), xytext=(10, 6), textcoords="offset points",
+ax.annotate(f"{y[-1]:.1f} h on 27 Dec", (x[-1], y[-1]), xytext=(10, 6), textcoords="offset points",
             color="#1f4fbf", fontsize=9)
 ax.set_ylabel("Remaining, estimated hours")
 ax.set_ylim(0, 300)
