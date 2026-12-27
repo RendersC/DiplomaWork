@@ -175,3 +175,11 @@ Tool: Claude Code (Anthropic), model Claude Opus 5.6. User: Әділдабек �
 Prompt: a message of the other team member, "Отчёт MTR уже пишешь?" ("Are you already writing the MTR report?"), after the
 request of 24.12.2026 to do the rest. Output: the MTR report, the burndown chart and its script; an automated review and the merge of #26.
 Checked by: dates of the merges and estimates in [10](10-project-management.md). Both members have to read the report.
+
+### Prompt 2 (27.12.2026)
+
+> 3 скачивай
+
+Translation: "3: download" (the validation photos, to calculate metrics for each view). Output: `ml/eval_views.py` with tests,
+`ml/metrics_val_views.json`, tables in [ml/README.md](../ml/README.md) and the MTR report.
+Checked by: 3 tests; the total agrees with the independent Ultralytics result (0.707 / 0.938 and 0.709 / 0.940).
