@@ -78,7 +78,8 @@ the inference service over REST and then the LLM; the UI polls job status.
 | Team experience | 3 | 3 | 1 |
 | **Total** | **12** | 8 | 6 |
 
-**Decision:** PostgreSQL for structured data, MinIO for photographs.
+**Decision:** PostgreSQL for structured data, S3-compatible storage for photographs. MinIO was planned; it was discontinued and
+replaced by SeaweedFS on 22.12.2026 ([ADR 0003](adr/0003-photo-storage.md)).
 
 ## 5.6 Frontend
 
@@ -101,7 +102,8 @@ the inference service over REST and then the LLM; the UI polls job status.
 | Infrastructure | 3 — API | 3 — API | 1 — GPU server |
 | **Total** | **12** | 10 | 7 |
 
-**Decision:** Gemini 2.5 Flash behind an adapter interface, so the provider can be replaced.
+**Decision:** Gemini 2.5 Flash behind an adapter interface, so the provider can be replaced. The model was deprecated by
+Google; the replacement is proposed in [ADR 0005](adr/0005-llm-baseline-model.md).
 
 ## 5.8 Summary
 
@@ -111,7 +113,7 @@ the inference service over REST and then the LLM; the UI polls job status.
 | Serving | FastAPI + ONNX Runtime, separate container |
 | Backend | Django + DRF |
 | Interaction | REST + Celery/Redis job queue |
-| Storage | PostgreSQL + MinIO |
+| Storage | PostgreSQL + SeaweedFS (S3) |
 | Frontend | React + TypeScript |
-| LLM | Gemini 2.5 Flash via adapter |
+| LLM | Gemini Flash via adapter (model: [ADR 0005](adr/0005-llm-baseline-model.md)) |
 | Deployment | Docker Compose, Nginx |
