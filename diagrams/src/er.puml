@@ -1,0 +1,49 @@
+@startuml er
+title CariesScan — Data Model (ER)
+skinparam shadowing false
+skinparam defaultFontName Arial
+hide circle
+entity User {
+  * id : bigint <<PK>>
+  --
+  * email : varchar(254) <<unique>>
+  * password : varchar(128), hash
+  * is_active : boolean
+  * is_staff : boolean
+  * date_joined : timestamptz
+}
+entity Consent {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  * version : varchar(20)
+  * accepted_at : timestamptz
+  ..
+  unique (user_id, version)
+}
+entity Analysis {
+  * id : uuid <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  * photo : varchar(100), storage key
+  * status : varchar(10)
+  * quality_reason : varchar(30)
+  * model_version : varchar(40)
+  * timings_ms : jsonb
+  * created_at : timestamptz
+  finished_at : timestamptz
+  ..
+  index (user_id, created_at desc)
+}
+entity Finding {
+  * id : bigint <<PK>>
+  --
+  * analysis_id : uuid <<FK>>
+  * x, y, width, height : integer
+  * label : varchar(30)
+  * confidence : double
+}
+User ||--o{ Consent
+User ||--o{ Analysis
+Analysis ||--o{ Finding
+@enduml

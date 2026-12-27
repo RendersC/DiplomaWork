@@ -39,9 +39,9 @@ compared with a multimodal LLM used zero-shot?
 | Item | Definition |
 |---|---|
 | System under test | YOLO model exported to ONNX, as served by the inference service |
-| Baseline 1 | Gemini 2.5 Flash, zero-shot, asked to return caries boxes as JSON (same prompt for all images) |
+| Baseline 1 | Multimodal LLM, zero-shot, asked to return caries boxes as JSON (same prompt for all images). Proposed model: `gemini-3.8-flash`, because Gemini 2.5 Flash is deprecated ([ADR 0005](adr/0005-llm-baseline-model.md)) |
 | Baseline 2 | Published result on the same dataset: YOLOv8s mAP@0.5 = 0.841 [Lit 6]; context only, its split mixes patients |
-| Test set | Frozen test split of dataset A (938 images); cross-dataset test on dataset B test split |
+| Test set | Frozen test split of dataset A (934 images after the exclusion of photos with invalid boxes); cross-dataset test on dataset B test split |
 | Box-level metrics | Precision, recall, F1 at IoU ≥ 0.5; mAP@0.5; mAP@0.5:0.95 |
 | Image-level metrics | Sensitivity, specificity, AUC for "image has caries" |
 | Confidence threshold | Chosen on the validation split to maximise F2 (recall counts more than precision, because missed caries is worse than a false alarm, interview D5), then fixed |
