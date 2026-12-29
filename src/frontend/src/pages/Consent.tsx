@@ -30,7 +30,7 @@ export default function Consent() {
 
   if (!needed) return error ? <p className="error" role="alert">{error}</p> : null;
   return (
-    <form className="card" onSubmit={submit}>
+    <form className="card narrow" onSubmit={submit}>
       <h2>Before the first analysis</h2>
       <div className="notice">
         CariesScan is a screening tool, <b>not a diagnosis</b>. Only a dentist can diagnose caries.

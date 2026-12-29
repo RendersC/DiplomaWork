@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { uploadPhoto } from "../api";
+import Icon from "../Icon";
 import { useApiError } from "../useApiError";
 
 export default function Upload() {
@@ -24,8 +25,10 @@ export default function Upload() {
   }
 
   return (
-    <div className="card">
+    <div className="hero">
+      <span className="logo"><Icon name="scan" /></span>
       <h2>New analysis</h2>
+      <p>Upload a photo of your teeth and see regions with visual signs of caries.</p>
       <label className="drop">
         <input
           type="file"
@@ -33,14 +36,19 @@ export default function Upload() {
           disabled={busy}
           onChange={(event) => upload(event.currentTarget)}
         />
+        <Icon name="camera" />
         <b>{busy ? "Uploading…" : "Take or upload a photo"}</b>
         <small>JPEG or PNG, up to 10 MB</small>
       </label>
       {error && <p className="error" role="alert">{error}</p>}
+      <aside className="reminder">
+        <b>This is not a diagnosis</b>
+        <p>CariesScan shows visual signs on a photo. Only a dentist can confirm caries.</p>
+      </aside>
       <ul className="tips">
-        <li>Use daylight or a bright lamp, no flash glare</li>
-        <li>Open your mouth wide, teeth fill most of the photo</li>
-        <li>Hold the phone still: blurry photos are rejected</li>
+        <li><Icon name="sun" /><b>Light</b>Use daylight or a bright lamp, no flash glare</li>
+        <li><Icon name="smile" /><b>Framing</b>Open your mouth wide, teeth fill most of the photo</li>
+        <li><Icon name="phone" /><b>Focus</b>Hold the phone still: blurry photos are rejected</li>
       </ul>
     </div>
   );

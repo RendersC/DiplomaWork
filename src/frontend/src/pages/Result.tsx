@@ -67,7 +67,7 @@ function AnalysisView({ id }: { id: string }) {
   if (error) return <Problem title="We could not load the result" text={error} />;
   if (!analysis || analysis.status === "queued" || analysis.status === "processing")
     return (
-      <div className="card centered" role="status">
+      <div className="card narrow centered" role="status">
         <h2>Analysing your photo</h2>
         <div className="spinner" />
         <p>
@@ -100,7 +100,7 @@ function Outcome({ analysis }: { analysis: Analysis }) {
 
 function Problem({ title, badge, text }: { title: string; badge?: string; text: string }) {
   return (
-    <div className="card">
+    <div className="card narrow">
       <h2>{title}</h2>
       {badge && <span className="badge warn">{badge}</span>}
       <p>{text}</p>
@@ -112,32 +112,39 @@ function Problem({ title, badge, text }: { title: string; badge?: string; text: 
 function Findings({ analysis }: { analysis: Analysis }) {
   const { findings } = analysis;
   return (
-    <div className="card">
-      <h2>Result · {formatDate(analysis.created_at)}</h2>
-      {findings.length > 0 ? (
-        <>
-          <span className="badge warn">
-            Signs of caries found: {findings.length} {findings.length === 1 ? "region" : "regions"}
-          </span>
-          <p>Please see a dentist and show them this result.</p>
-        </>
-      ) : (
-        <>
-          <span className="badge ok">No visible signs on this photo</span>
-          <p>This does not replace a check-up.</p>
-        </>
-      )}
-      <PhotoWithBoxes url={analysis.photo_url} findings={findings} />
-      <ol className="findings">
-        {findings.map((finding, index) => (
-          <li key={index}>
-            <span>{index + 1} · Possible caries</span>
-            <b>{Math.round(finding.confidence * 100)}%</b>
-          </li>
-        ))}
-      </ol>
-      <div className="notice">This is not a diagnosis. Only a dentist can confirm caries.</div>
-      <Link className="btn" to="/upload">New analysis</Link>
-    </div>
+    <>
+      <h2 className="title">Result · {formatDate(analysis.created_at)}</h2>
+      <div className="columns">
+        <div className="card">
+          <PhotoWithBoxes url={analysis.photo_url} findings={findings} />
+        </div>
+        <section className="card">
+          {findings.length > 0 ? (
+            <>
+              <span className="badge warn">
+                Signs of caries found: {findings.length}{" "}
+                {findings.length === 1 ? "region" : "regions"}
+              </span>
+              <p>Please see a dentist and show them this result.</p>
+            </>
+          ) : (
+            <>
+              <span className="badge ok">No visible signs on this photo</span>
+              <p>This does not replace a check-up.</p>
+            </>
+          )}
+          <ol className="findings">
+            {findings.map((finding, index) => (
+              <li key={index}>
+                <span>{index + 1} · Possible caries</span>
+                <b>{Math.round(finding.confidence * 100)}%</b>
+              </li>
+            ))}
+          </ol>
+          <div className="notice">This is not a diagnosis. Only a dentist can confirm caries.</div>
+          <Link className="btn" to="/upload">New analysis</Link>
+        </section>
+      </div>
+    </>
   );
 }

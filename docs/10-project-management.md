@@ -94,6 +94,7 @@ for YouTrack).
 | DIP-38 | PA3: MVP integration, defects, release | Әділдабек | To do |
 | DIP-39 | PA4: testing and evaluation report | Файзрахман | To do |
 | DIP-40 | ETR: deployment, documentation, defence | Әділдабек | To do |
+| DIP-41 | Restyle the web interface | Әділдабек | In review (29.12) |
 
 YouTrack is the source of truth for task state; [youtrack-tasks.csv](youtrack-tasks.csv) is the
 initial import file of 14.10.2026.

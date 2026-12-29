@@ -1,35 +1,38 @@
-import { Link, Navigate, Outlet, Route, Routes, useNavigate } from "react-router-dom";
+import { Navigate, NavLink, Outlet, Route, Routes, useNavigate } from "react-router-dom";
 import { isLoggedIn, logout } from "./api";
+import Icon from "./Icon";
 import Consent from "./pages/Consent";
 import History from "./pages/History";
 import Login from "./pages/Login";
 import Result from "./pages/Result";
 import Upload from "./pages/Upload";
+import Toast from "./Toast";
 
 function Private() {
   const navigate = useNavigate();
   if (!isLoggedIn()) return <Navigate to="/login" replace />;
   return (
-    <>
-      <header>
-        <b>CariesScan</b>
+    <div className="shell">
+      <header className="rail">
+        <span className="brand"><Icon name="scan" />CariesScan</span>
         <nav>
-          <Link to="/upload">New</Link>
-          <Link to="/history">History</Link>
+          <NavLink to="/upload"><Icon name="plus" />New</NavLink>
+          <NavLink to="/history"><Icon name="clock" />History</NavLink>
           <button
             onClick={() => {
               logout();
               navigate("/login");
             }}
           >
-            Exit
+            <Icon name="exit" />Exit
           </button>
         </nav>
       </header>
       <main>
         <Outlet />
       </main>
-    </>
+      <Toast />
+    </div>
   );
 }
 

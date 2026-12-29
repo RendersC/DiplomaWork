@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { SubmitEvent } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { isLoggedIn, login, register } from "../api";
+import Icon from "../Icon";
 import { useApiError } from "../useApiError";
 
 export default function Login() {
@@ -28,7 +29,9 @@ export default function Login() {
   }
 
   return (
-    <main>
+    <main className="login">
+      <span className="logo"><Icon name="scan" /></span>
+      <span className="wordmark">CariesScan</span>
       <form className="card" onSubmit={submit}>
         <h1>Check your teeth from a photo</h1>
         <p>Upload a photo of your teeth and see regions with visual signs of caries.</p>
