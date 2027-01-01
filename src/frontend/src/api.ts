@@ -57,11 +57,13 @@ async function read<T>(response: Response): Promise<T> {
   throw new ApiError(response.status, message || "Something went wrong. Please try again.");
 }
 
-async function authorized<T>(path: string, init: RequestInit = {}): Promise<T> {
+type Init = { method?: string; headers?: Record<string, string>; body?: BodyInit };
+
+async function authorized<T>(path: string, init: Init = {}): Promise<T> {
   const attempt = () =>
     send(path, {
       ...init,
-      headers: { Authorization: `Bearer ${sessionStorage.getItem("access")}` },
+      headers: { ...init.headers, Authorization: `Bearer ${sessionStorage.getItem("access")}` },
     });
   let response = await attempt();
   if (response.status === 401) {
@@ -92,6 +94,16 @@ export async function register(email: string, password: string) {
 
 export const getConsent = () => authorized<{ accepted: boolean }>("/consent");
 export const acceptConsent = () => authorized("/consent", { method: "POST" });
+
+export async function deleteAccount(password: string) {
+  await authorized("/account", {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password }),
+  });
+  logout();
+}
+
 export const getAnalysis = (id: string) => authorized<Analysis>(`/analyses/${id}`);
 export const deleteAnalysis = (id: string) =>
   authorized(`/analyses/${id}`, { method: "DELETE" });

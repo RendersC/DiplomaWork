@@ -68,6 +68,7 @@ REST_FRAMEWORK = {
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
+    "TOKEN_REFRESH_SERIALIZER": "accounts.views.RefreshSerializer",
 }
 
 # Photos are private. "default" is used by the services inside the Docker network; "public"
@@ -97,5 +98,5 @@ CELERY_TASK_ACKS_LATE = True  # a job is not lost if the worker is stopped while
 CELERY_BROKER_TRANSPORT_OPTIONS = {"socket_connect_timeout": 3}
 
 INFERENCE_URL = env("INFERENCE_URL", "http://inference:8001")
-CONSENT_VERSION = "2026-12"
+CONSENT_VERSION = "2027-01"
 MAX_PHOTO_BYTES = 10 * 1024 * 1024

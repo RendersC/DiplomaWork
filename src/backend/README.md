@@ -12,6 +12,7 @@ The whole platform is started from the repository root, see the main [README](..
 | Method | Path | Result |
 |---|---|---|
 | POST | `/api/auth/register`, `/login`, `/refresh` | JSON `email`, `password`; login returns `access` (15 min) and `refresh` (1 day) |
+| DELETE | `/api/account` | JSON `password`; 204, removes the account, consents, analyses and photos; 400 for a wrong password |
 | GET, POST | `/api/consent` | `{"version", "accepted"}`; POST accepts the current version |
 | POST | `/api/analyses` | multipart field `photo`; 202 with `id`; 403 before consent; 400 for a wrong file |
 | GET | `/api/analyses` | own history, newest first, 20 per page: `count`, `results` and `next`, the link to the next page (`null` on the last one) |

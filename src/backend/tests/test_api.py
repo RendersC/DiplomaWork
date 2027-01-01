@@ -3,15 +3,16 @@ import io
 import pytest
 import requests
 from django.conf import settings
-from django.core.files.storage import default_storage
+from django.core.files.storage import default_storage, storages
+from django.db import IntegrityError
 from kombu.exceptions import OperationalError
 from rest_framework.test import APIClient
-from rest_framework_simplejwt.tokens import AccessToken
+from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 from storages.backends.s3 import S3Storage
 
-from accounts.models import User
+from accounts.models import Consent, User
 from analyses import tasks
-from analyses.models import Analysis
+from analyses.models import Analysis, Finding
 
 pytestmark = pytest.mark.django_db
 PASSWORD = "Correct-horse-7"
@@ -81,6 +82,7 @@ def upload(client, data=JPEG, name="photo.jpg"):
 
 @pytest.mark.parametrize("method, path", [
     ("get", "/api/analyses"), ("post", "/api/analyses"), ("post", "/api/consent"),
+    ("delete", "/api/account"),
     ("get", "/api/analyses/00000000-0000-0000-0000-000000000000"),
 ])
 def test_401_without_a_token(method, path):
@@ -213,6 +215,57 @@ def test_delete_removes_the_record_and_the_photo(inference):
     assert default_storage.listdir("")[1] == [str(pk)]  # the file name is not kept
     assert client.delete(f"/api/analyses/{pk}").status_code == 204
     assert default_storage.listdir("")[1] == [] and not Analysis.objects.exists()
+
+
+# --- FR-17
+
+def test_account_is_deleted_with_all_its_data(inference):
+    anna, boris = signed_in(), signed_in("boris@example.com")
+    upload(anna)
+    upload(anna)
+    kept = str(upload(boris).data["id"])
+    refresh = str(RefreshToken.for_user(User.objects.get(email="anna@example.com")))
+
+    assert anna.delete("/api/account", {"password": PASSWORD}).status_code == 204
+    assert [user.email for user in User.objects.all()] == ["boris@example.com"]
+    assert Consent.objects.count() == 1 and Finding.objects.count() == 2
+    assert [str(a.pk) for a in Analysis.objects.all()] == default_storage.listdir("")[1] == [kept]
+
+    data = {"email": "anna@example.com", "password": PASSWORD}
+    assert APIClient().post("/api/auth/login", data).status_code == 401
+    assert APIClient().post("/api/auth/refresh", {"refresh": refresh}).status_code == 401
+    assert anna.get("/api/analyses").status_code == 401
+
+
+@pytest.mark.parametrize("data", [{}, {"password": "wrong"}])
+def test_account_is_not_deleted_without_the_password(inference, data):
+    client = signed_in()
+    upload(client)
+    assert client.delete("/api/account", data).status_code == 400
+    assert User.objects.exists() and len(default_storage.listdir("")[1]) == 1
+
+
+def test_account_stays_when_the_storage_fails(inference, monkeypatch):
+    client = signed_in()
+    upload(client)
+    client.raise_request_exception = False
+    with monkeypatch.context() as broken:
+        def down(*args):
+            raise OSError
+        broken.setattr(type(storages["default"]), "delete", down)
+        assert client.delete("/api/account", {"password": PASSWORD}).status_code == 500
+    assert Analysis.objects.count() == 1
+    assert client.delete("/api/account", {"password": PASSWORD}).status_code == 204
+
+
+def test_no_photo_is_left_when_the_account_is_deleted_during_an_upload(monkeypatch):
+    def save(analysis):
+        Analysis.photo.field.pre_save(analysis, True)  # the photo is stored before the record
+        raise IntegrityError
+    client = signed_in()
+    monkeypatch.setattr(Analysis, "save", save)
+    assert upload(client).status_code == 401
+    assert default_storage.listdir("")[1] == []
 
 
 def test_photo_link_is_signed_and_expires():

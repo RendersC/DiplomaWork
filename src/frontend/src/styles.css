@@ -126,6 +126,12 @@ main > .btn.danger { width: auto; }
 }
 .tips li { padding: 14px; border: 1px solid var(--border); border-radius: 12px; }
 .tips b { display: block; margin: 6px 0 2px; color: var(--text); }
+.terms { margin: 0 0 16px; font-size: 14px; line-height: 1.5; }
+.terms dt { margin-top: 10px; font-weight: 600; }
+.terms dd { margin: 2px 0 0; color: var(--muted); }
+form h3 { margin: 20px 0 0; }
+details { margin-top: 12px; font-size: 14px; }
+summary { padding: 8px 0; font-weight: 600; cursor: pointer; }
 
 /* Messages */
 .notice {
@@ -233,6 +239,9 @@ main > .btn.danger { width: auto; }
   .history b { grid-column: 2; }
   .history .badge { grid-area: 2 / 2; }
   .history .icon { grid-area: 1 / 3 / span 2; }
+}
+@media (max-width: 400px) {
+  .brand { font-size: 0; } /* only the logo: four links need the place */
 }
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation-duration: 4s; }

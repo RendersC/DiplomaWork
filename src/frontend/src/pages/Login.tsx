@@ -1,12 +1,13 @@
 import { useState } from "react";
 import type { SubmitEvent } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { isLoggedIn, login, register } from "../api";
 import Icon from "../Icon";
 import { useApiError } from "../useApiError";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { state } = useLocation();
   const { error, setError, handle } = useApiError();
   const [busy, setBusy] = useState(false);
 
@@ -32,6 +33,9 @@ export default function Login() {
     <main className="login">
       <span className="logo"><Icon name="scan" /></span>
       <span className="wordmark">CariesScan</span>
+      {state?.accountDeleted && (
+        <p role="status">Your account and all its data were deleted.</p>
+      )}
       <form className="card" onSubmit={submit}>
         <h1>Check your teeth from a photo</h1>
         <p>Upload a photo of your teeth and see regions with visual signs of caries.</p>

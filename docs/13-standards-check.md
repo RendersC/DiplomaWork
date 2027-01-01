@@ -1,6 +1,6 @@
 # 13. Standards and National Requirements Check
 
-Date: 24.12.2026 (DIP-29). The check covers what is useful for a two-person student project. It is not a
+Date: 24.12.2026 (DIP-29); gaps updated on 01.01.2027 (DIP-30). The check covers what is useful for a two-person student project. It is not a
 claim of conformity and not legal advice.
 
 ## 13.1 ISO/IEC/IEEE 29148 (requirements engineering)
@@ -41,19 +41,19 @@ Sources: official texts in the Adilet system, read on 24.12.2026.
 | Article | Requirement in short | State of the project | Action |
 |---|---|---|---|
 | 7, 8 | Processing needs consent, given in a way that can be proven | Consent with version and time is stored; without it uploads return 403 | — |
-| 8 (4) | Consent names the operator and the person, the period, the list of data, transfer to third parties, cross-border transfer and publication | **Gap:** the text covers only storage and "not used for training" | FR-2 extended, DIP-30 |
+| 8 (4) | Consent names the operator and the person, the period, the list of data, transfer to third parties, cross-border transfer and publication | The consent screen names them (`Terms.tsx`, consent version 2027-01) | Wording to be confirmed with the supervisor |
 | 12 (1) | Only necessary data are collected | E-mail, password hash and photo only; file names are not kept | — |
-| 12 (2) | Storage in Kazakhstan, only as long as the purpose requires | Not deployed yet; **gap:** no storage period | Server in Kazakhstan (DIP-40); period in the consent (DIP-30) |
+| 12 (2) | Storage in Kazakhstan, only as long as the purpose requires | Not deployed yet. Period in the consent: until the user deletes the data, at the latest the end of the project in 2027 | Server in Kazakhstan (DIP-40); delete all data at the end of the project |
 | 16 | Transfer abroad only to countries that protect personal data, or with consent (among other cases) | No transfer in the MVP | LLM explanation (FR-7) gets a separate consent and receives findings without the photo |
-| 18 | Data are destroyed when the relationship or the period ends | An analysis can be deleted; **gap:** the account cannot | New FR-17, DIP-30 |
+| 18 | Data are destroyed when the relationship or the period ends | The user can delete an analysis or the whole account (FR-17) | — |
 
 ### Law "On artificial intelligence", No. 230-VIII of 17.11.2025 [2]
 
 | Article | Requirement in short | State of the project | Action |
 |---|---|---|---|
-| 7 (1) | Users get information about the characteristics and limits of the AI system | "Not a diagnosis" notice; **gap:** measured quality is not shown | New NFR-16, DIP-30 |
+| 7 (1) | Users get information about the characteristics and limits of the AI system | The consent and result screens show recall, precision and the weak spot (front and side photos), measured on the validation split | Replace with the test split after DIP-35 |
 | 18 | The owner assigns a risk level: minimal, medium or high | **Proposed: medium.** A missed lesion can delay a visit to the dentist, but the system makes no decisions | Confirm with the supervisor |
-| 21 (1) | Users are told that a service uses AI | **Gap:** the screens do not say so directly | NFR-16, DIP-30 |
+| 21 (1) | Users are told that a service uses AI | The consent and result screens say it | — |
 | 21 (2) | Synthetic results are labelled, also in machine-readable form | No generated text in the MVP | Required for FR-7 |
 
 ### Code "On public health and the healthcare system", No. 360-VI of 07.07.2020 [3]

@@ -2,10 +2,11 @@ import logging
 
 from django.conf import settings
 from django.core.files.storage import storages
+from django.db import IntegrityError
 from django.db.models import Count
 from kombu.exceptions import OperationalError
 from rest_framework import generics, serializers, status
-from rest_framework.exceptions import APIException
+from rest_framework.exceptions import APIException, NotAuthenticated
 from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework.response import Response
 
@@ -84,7 +85,12 @@ class AnalysisListView(OwnAnalyses, generics.ListAPIView):
     def post(self, request):
         upload = UploadSerializer(data=request.data)
         upload.is_valid(raise_exception=True)
-        analysis = Analysis.objects.create(user=request.user, photo=upload.validated_data["photo"])
+        analysis = Analysis(user=request.user, photo=upload.validated_data["photo"])
+        try:
+            analysis.save()
+        except IntegrityError:  # the account was deleted during the upload
+            delete_photo(analysis)
+            raise NotAuthenticated
         try:
             analyse.delay(str(analysis.pk))
         except OperationalError:
@@ -105,7 +111,11 @@ class AnalysisDetailView(OwnAnalyses, generics.RetrieveDestroyAPIView):
         remove(analysis)
 
 
+def delete_photo(analysis):
+    analysis.photo.delete(save=False)
+
+
 def remove(analysis):
     # The photo goes first: if the storage fails, the record stays and the user can try again.
-    analysis.photo.delete(save=False)
+    delete_photo(analysis)
     analysis.delete()
