@@ -96,7 +96,7 @@ export const getAnalysis = (id: string) => authorized<Analysis>(`/analyses/${id}
 export const deleteAnalysis = (id: string) =>
   authorized(`/analyses/${id}`, { method: "DELETE" });
 export const getHistory = (page: number) =>
-  authorized<{ results: HistoryItem[]; next: string | null }>(`/analyses?page=${page}`);
+  authorized<{ count: number; results: HistoryItem[]; next: string | null }>(`/analyses?page=${page}`);
 
 export function uploadPhoto(photo: File) {
   const body = new FormData();

@@ -14,7 +14,10 @@ export default function DeleteAnalysis({ id }: { id: string }) {
     setError("");
     try {
       await deleteAnalysis(id);
-      navigate("/history", { replace: true });
+      navigate("/history", {
+        replace: true,
+        state: { toast: "The analysis and its photo were deleted." },
+      });
     } catch (reason) {
       setBusy(false);
       handle(reason);
