@@ -5,6 +5,10 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from accounts.views import ConsentView, RegisterView
 from analyses.views import AnalysisDetailView, AnalysisListView
 
+admin.site.site_title = "CariesScan"
+admin.site.index_title = "Administration"
+admin.site.enable_nav_sidebar = False  # templates/admin/base_site.html has its own navigation
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/auth/register", RegisterView.as_view()),

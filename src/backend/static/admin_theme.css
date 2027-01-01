@@ -1,0 +1,190 @@
+/* Django admin in the style of the web application (src/frontend/src/styles.css). */
+:root {
+  --text: #1c1c1f; --muted: #62626a; --border: #e6e6ea; --hover: #ededf0;
+  --gradient: linear-gradient(100deg, #2563eb, #7c3aed 45%, #db2777 75%, #ea580c);
+  --glow:
+    radial-gradient(45% 100% at 25% 0, #ffd9c7, transparent),
+    radial-gradient(45% 100% at 50% 0, #f6c9ec, transparent),
+    radial-gradient(45% 100% at 75% 0, #c5d8ff, transparent);
+
+  /* Variables of Django */
+  --primary: #7c3aed; --secondary: var(--text); --accent: #7c3aed;
+  --body-fg: var(--text); --body-quiet-color: var(--muted); --body-medium-color: var(--text);
+  --link-fg: #5b21b6; --link-hover-color: #7c3aed; --link-selected-fg: #5b21b6;
+  --hairline-color: var(--border); --border-color: #8b8b94;
+  --darkened-bg: #f7f7f8; --selected-bg: #f3efff; --selected-row: #f3efff;
+  --message-success-bg: #dcfce7; --message-warning-bg: #fffaeb; --message-error-bg: #fee2e2;
+  --button-bg: var(--text); --button-hover-bg: #3a3a40;
+  --default-button-bg: var(--text); --default-button-hover-bg: #3a3a40;
+  --delete-button-bg: #b91c1c; --delete-button-hover-bg: #991b1b;
+  --font-family-primary: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+:focus-visible { outline: 2px solid #7c3aed; outline-offset: 2px; }
+.rail svg, .welcome svg {
+  width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Layout: black rail on the left, white panel with a glow on the right */
+body { background: #000; }
+#container {
+  display: grid; grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto 1fr auto;
+  min-width: 0; height: auto; min-height: 100vh; overflow: visible;
+}
+#container::before {
+  content: ""; grid-area: 1 / 2 / 4 / 3; margin: 8px 8px 8px 0; border-radius: 12px;
+  background-color: #fff; background-image: var(--glow);
+  background-repeat: no-repeat; background-size: 100% 110px;
+}
+#container > * { grid-column: 2; }
+#container > nav { grid-row: 1; }
+#container > .main { grid-row: 2; min-width: 0; }
+#container > #footer { grid-row: 3; }
+.rail {
+  position: sticky; top: 0; box-sizing: border-box; display: flex; flex-direction: column;
+  gap: 20px; height: 100vh; padding: 16px 6px 12px;
+}
+#container > .rail { grid-area: 1 / 1 / 4 / 2; }
+.rail nav { display: flex; flex: 1; flex-direction: column; gap: 6px; }
+.rail nav .last { margin-top: auto; }
+.rail a:is(:link, :visited), .rail button {
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; align-items: center;
+  width: 100%; padding: 10px 0; border: none; border-radius: 10px; background: none;
+  color: #b9b9c0; font: 500 12px/1.3 var(--font-family-primary); text-decoration: none;
+  cursor: pointer;
+}
+.rail nav a:hover, .rail button:hover { background: #1d1d20; color: #fff; }
+.rail nav a[aria-current] { background: #2b2b30; color: #fff; }
+.rail :focus-visible { outline-color: #8ab4ff; }
+.rail .brand:is(:link, :visited) { padding: 0; color: #fff; font-weight: 700; }
+.rail .brand svg, .logo { background: var(--gradient); color: #fff; }
+.rail .brand svg { box-sizing: border-box; width: 36px; height: 36px; padding: 7px; border-radius: 10px; }
+div.breadcrumbs { padding: 24px 40px 0; background: none; color: var(--muted); font-size: 14px; }
+div.breadcrumbs a:is(:link, :visited) { color: var(--muted); }
+div.breadcrumbs a:hover { color: var(--text); }
+#content { padding: 12px 40px 32px; }
+.dashboard #content { padding-top: 32px; }
+#content h1 { margin: 0 0 20px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+#content > h2 { color: var(--muted); font-size: 14px; font-weight: 500; }
+
+/* Cards and tables */
+.module, #changelist .changelist-form-container, #changelist-filter, .results {
+  border-radius: 12px; background: #fff;
+}
+.dashboard .module, .change-form .module, #changelist-filter {
+  overflow: hidden; border: 1px solid var(--border);
+}
+.module h2, .module caption, .inline-group h2, #changelist-filter h2 {
+  padding: 12px 16px; background: var(--darkened-bg); color: var(--text); font-size: 14px;
+  font-weight: 600; letter-spacing: 0; text-transform: none;
+}
+.module caption a.section:is(:link, :visited) { color: var(--text); }
+.dashboard .module table td, .dashboard .module table th { padding: 12px 16px; font-size: 14px; }
+#content-related { border-radius: 12px; background: none; }
+#content-related .module h3, #content-related .module p, #content-related .actionlist {
+  padding: 0 16px;
+}
+#changelist { gap: 16px; }
+#changelist .changelist-form-container { min-width: 0; }
+#changelist-form .results { overflow-x: auto; border: 1px solid var(--border); }
+#result_list { width: 100%; }
+#result_list tbody tr:last-child :is(td, th) { border-bottom: none; }
+#result_list tbody tr:hover { background: var(--darkened-bg); }
+#result_list :is(.field-created_at, .field-finished_at, .field-date_joined) { white-space: nowrap; }
+#result_list :is(td, th) { padding: 12px 16px; font-size: 14px; vertical-align: middle; }
+#result_list thead th { padding: 0; background: var(--darkened-bg); color: var(--muted); }
+#result_list thead th .text a, #result_list thead th .text span { padding: 12px 16px; }
+#toolbar, #changelist .actions, #changelist .paginator {
+  padding: 0; border: none; background: none; color: var(--muted);
+}
+#changelist .actions { margin: 0 0 16px; }
+#changelist .paginator { margin: 16px 0 0; }
+#changelist-filter { flex: 0 0 200px; background: #fff; }
+#changelist-filter h3, #changelist-filter summary { padding: 0 16px; font-size: 14px; }
+#changelist-filter ul { margin: 8px; padding: 0; border: none; }
+#changelist-filter li, #changelist-filter li.selected {
+  margin: 0; padding: 0; border: none; font-size: 14px;
+}
+#changelist-filter li a:is(:link, :visited) {
+  display: block; padding: 8px; border-radius: 8px; color: var(--text);
+}
+#changelist-filter li a:hover { background: var(--hover); }
+#changelist-filter li.selected a:is(:link, :visited) { background: #f3efff; color: #5b21b6; font-weight: 600; }
+.badge {
+  display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--hover);
+  color: #4a4a52; font-size: 13px; font-weight: 600;
+}
+.badge.done { background: #dcfce7; color: #166534; }
+.badge.failed { background: #fee2e2; color: #991b1b; }
+
+/* Forms and buttons */
+.change-form .form-row { padding: 14px 16px; font-size: 14px; }
+.form-row label, .form-row .readonly { font-size: 14px; }
+input:is([type="text"], [type="password"], [type="email"]), select {
+  box-sizing: border-box; min-height: 40px; padding: 8px 12px; border: 1px solid #8b8b94;
+  border-radius: 8px; background-color: #fff; font-size: 16px;
+}
+#changelist .actions select { height: 40px; padding: 0 8px; border-radius: 8px; font-size: 14px; }
+input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--text); }
+.button, #content input[type="submit"], .submit-row a:is(.deletelink, .closelink):is(:link, :visited),
+#changelist .actions .button {
+  box-sizing: border-box; height: 40px; padding: 0 16px; border: 1px solid var(--text);
+  border-radius: 8px; background: var(--text); color: #fff; font-size: 14px; font-weight: 600;
+  line-height: 38px; text-transform: none; cursor: pointer;
+}
+#content input[type="submit"]:hover, #changelist .actions .button:hover { background: #3a3a40; }
+#content .submit-row input:not(.default) { border-color: var(--border); background: var(--hover); color: var(--text); }
+#content .submit-row input:not(.default):hover { background: #dfdfe4; }
+#content .submit-row a.deletelink:is(:link, :visited) { border-color: #b91c1c; background: none; color: #b91c1c; }
+#content .submit-row a.deletelink:hover { background: #fef2f2; }
+.submit-row { padding: 0; border: none; background: none; }
+.object-tools a:is(:link, :visited) {
+  padding: 8px 14px; border-radius: 8px; background-color: var(--text); font-size: 14px;
+  font-weight: 600; letter-spacing: 0; text-transform: none;
+}
+ul.messagelist { padding: 0 40px; }
+ul.messagelist li { margin: 12px 0 0; border-radius: 8px; }
+
+/* Login */
+.login { background: #fff; }
+.login #container {
+  display: flex; flex-direction: column; align-items: center; width: auto; min-height: 100vh;
+  box-sizing: border-box; margin: 0; padding: 10vh 16px 16px; border: none; border-radius: 0;
+  background-color: #fff; background-image: var(--glow); background-repeat: no-repeat;
+  background-size: 100% 110px;
+}
+.login #container::before { content: none; }
+.welcome { display: flex; flex-direction: column; gap: 12px; align-items: center; color: var(--muted); font-size: 15px; }
+.logo { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 17px; }
+.logo svg { width: 34px; height: 34px; }
+.wordmark {
+  background: var(--gradient); background-clip: text; color: transparent; font-size: 34px;
+  font-weight: 800; letter-spacing: -0.03em; line-height: 1.2;
+}
+.login #container > .main { flex: none; width: 100%; max-width: 440px; margin-top: 12px; }
+.login #content { padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.login #content-main { width: 100%; }
+.login .form-row { padding: 0 0 12px; }
+.login .form-row label { margin-bottom: 4px; line-height: 1.5; }
+.login .form-row input { width: 100%; }
+.login .submit-row { margin: 4px 0 0; padding: 0; }
+.login #content .submit-row input { width: 100%; height: 44px; margin: 0; border-color: var(--text); background: var(--text); color: #fff; }
+.login #content .submit-row input:hover { background: #3a3a40; }
+
+@media (max-width: 760px) {
+  body { background: #fff; }
+  #container { display: block; }
+  #container::before { content: none; }
+  .rail {
+    position: static; flex-direction: row; justify-content: space-between; align-items: center;
+    height: auto; padding: 8px; background: #000;
+  }
+  .rail .brand:is(:link, :visited) { flex-direction: row; width: auto; font-size: 0; }
+  .rail .brand svg { width: 30px; height: 30px; padding: 6px; }
+  .rail nav { flex: none; flex-direction: row; gap: 0; }
+  .rail nav a:is(:link, :visited), .rail button { gap: 2px; min-width: 58px; margin: 0; padding: 6px 4px; }
+  div.breadcrumbs { padding: 16px 16px 0; }
+  #content { padding: 12px 16px 24px; }
+  ul.messagelist { padding: 0 16px; }
+  #changelist-filter { flex: none; width: 100%; }
+}
