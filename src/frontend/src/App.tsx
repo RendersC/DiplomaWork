@@ -1,6 +1,7 @@
 import { Navigate, NavLink, Outlet, Route, Routes, useNavigate } from "react-router-dom";
 import { isLoggedIn, logout } from "./api";
 import Icon from "./Icon";
+import Account from "./pages/Account";
 import Consent from "./pages/Consent";
 import History from "./pages/History";
 import Login from "./pages/Login";
@@ -18,6 +19,7 @@ function Private() {
         <nav>
           <NavLink to="/upload"><Icon name="plus" />New</NavLink>
           <NavLink to="/history"><Icon name="clock" />History</NavLink>
+          <NavLink to="/account"><Icon name="user" />Account</NavLink>
           <button
             onClick={() => {
               logout();
@@ -42,6 +44,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route element={<Private />}>
         <Route path="/consent" element={<Consent />} />
+        <Route path="/account" element={<Account />} />
         <Route path="/upload" element={<Upload />} />
         <Route path="/history" element={<History />} />
         <Route path="/analyses/:id" element={<Result />} />

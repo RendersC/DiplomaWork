@@ -100,7 +100,7 @@ State on 24.12.2026.
 | 3 | Inference service with a photo quality check | FR-4, FR-5, NFR-1 | DIP-20 | 2 | Done; threshold provisional |
 | 4 | Accounts, consent, upload, background analysis, history and deletion (API), deployment | FR-1, FR-2, FR-3, FR-9, FR-10, NFR-4, NFR-6, NFR-9, NFR-13, NFR-14 | DIP-17 | 2 | Done |
 | 5 | Screens: login, consent, upload, result | FR-1, FR-2, FR-3, FR-6, NFR-11, NFR-15 | DIP-18 | 2 | Done |
-| 6 | Consent content, information about AI, account deletion | FR-2, FR-17, NFR-16 | DIP-30 | 3 | To do |
+| 6 | Consent content, information about AI, account deletion | FR-2, FR-17, NFR-16 | DIP-30 | 3 | In review (01.01); NFR-16 shows validation numbers until DIP-35 |
 | 7 | History and deletion screens | FR-9, FR-10 | DIP-31 | 3 | Done (26.12) |
 | 8 | HTTPS, secret scan, security checklist | NFR-8, NFR-10, NFR-14 | DIP-32 | 3 | To do |
 | 9 | E2E tests of the main scenarios | FR-6, NFR-11, NFR-15 | DIP-26 | 3 | To do |

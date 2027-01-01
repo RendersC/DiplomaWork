@@ -5,6 +5,7 @@ import type { Analysis } from "../api";
 import DeleteAnalysis from "../DeleteAnalysis";
 import { formatDate } from "../formatDate";
 import PhotoWithBoxes from "../PhotoWithBoxes";
+import { AboutAi } from "../Terms";
 import { useApiError } from "../useApiError";
 
 const POLL_MS = 1000;
@@ -141,7 +142,13 @@ function Findings({ analysis }: { analysis: Analysis }) {
               </li>
             ))}
           </ol>
-          <div className="notice">This is not a diagnosis. Only a dentist can confirm caries.</div>
+          <div className="notice">
+            This result is produced by AI and is not a diagnosis. Only a dentist can confirm caries.
+          </div>
+          <details>
+            <summary>How accurate is it?</summary>
+            <AboutAi />
+          </details>
           <Link className="btn" to="/upload">New analysis</Link>
         </section>
       </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { acceptConsent, getConsent } from "../api";
+import { AboutAi, DataTerms } from "../Terms";
 import { useApiError } from "../useApiError";
 
 export default function Consent() {
@@ -35,15 +36,19 @@ export default function Consent() {
       <div className="notice">
         CariesScan is a screening tool, <b>not a diagnosis</b>. Only a dentist can diagnose caries.
       </div>
+      <h3>How the result is made</h3>
+      <AboutAi />
+      <h3>Your personal data</h3>
+      <DataTerms />
       <label className="checkbox">
         <input type="checkbox" required />
-        <span>I understand that the result is not a medical diagnosis.</span>
+        <span>I understand that the result is made by AI and is not a medical diagnosis.</span>
       </label>
       <label className="checkbox">
         <input type="checkbox" required />
         <span>
-          I agree that my photo is stored privately until the analysis is deleted. It is not used
-          for training.
+          I agree to the processing of my personal data, including photos of my teeth, as described
+          above.
         </span>
       </label>
       {error && <p className="error" role="alert">{error}</p>}

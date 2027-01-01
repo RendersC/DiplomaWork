@@ -1,7 +1,7 @@
 # Frontend
 
 React + TypeScript (Vite). Screens: login → consent → photo upload → result with boxes; history and
-deletion of an analysis.
+deletion of an analysis; account with the data terms and account deletion.
 
 ```
 npm ci

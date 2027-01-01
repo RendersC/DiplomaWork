@@ -1,10 +1,15 @@
 from django.conf import settings
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
-from rest_framework import generics, serializers
+from django.db import transaction
+from rest_framework import generics, serializers, status
+from rest_framework.exceptions import AuthenticationFailed
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework_simplejwt.serializers import TokenRefreshSerializer
+
+from analyses.views import delete_photo
 
 from .models import User
 
@@ -45,3 +50,39 @@ class ConsentView(APIView):
     def post(self, request):
         request.user.consents.get_or_create(version=settings.CONSENT_VERSION)
         return self.get(request)
+
+
+class RefreshSerializer(TokenRefreshSerializer):
+    """simplejwt 5.5 answers 500 when the account of the token is deleted; it must be 401."""
+
+    def validate(self, attrs):
+        try:
+            return super().validate(attrs)
+        except User.DoesNotExist:
+            raise AuthenticationFailed
+
+
+class DeleteAccountSerializer(serializers.Serializer):
+    password = serializers.CharField(max_length=128, trim_whitespace=False)
+
+    def validate_password(self, value):
+        if not self.context["request"].user.check_password(value):
+            raise serializers.ValidationError("The password is wrong.")
+        return value
+
+
+class AccountView(APIView):
+    """DELETE: remove the account, its consents, analyses and photos (FR-17)."""
+
+    def delete(self, request):
+        DeleteAccountSerializer(data=request.data, context={"request": request}).is_valid(
+            raise_exception=True)
+        with transaction.atomic():
+            # The lock makes a parallel upload wait, so its photo cannot be missed here.
+            user = User.objects.select_for_update().filter(pk=request.user.pk).first()
+            if user is not None:
+                # If the storage fails, the records stay and the user can try again.
+                for analysis in user.analyses.all():
+                    delete_photo(analysis)
+                user.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
