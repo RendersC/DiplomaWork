@@ -160,7 +160,7 @@ snapshot); measurable objectives in [01](01-project-proposal.md); the literature
 protocol, an update search on 19.12.2026 with three new 2026 studies, and verification of
 every DOI ([03](03-literature-review.md)); corrected references in
 [04](04-existing-systems.md); a re-plan of milestones and the new schedule risk in
-[10](10-project-management.md); the AI prompt log ([ai-log.md](ai-log.md)); the PA1 report.
+[10](10-project-management.md); the PA1 report.
 
 ## 12.10 Individual responsibilities
 
