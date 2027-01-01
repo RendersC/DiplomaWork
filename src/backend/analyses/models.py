@@ -29,6 +29,7 @@ class Analysis(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        verbose_name_plural = "analyses"
         indexes = [models.Index(fields=["user", "-created_at"])]
 
 

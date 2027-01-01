@@ -3,6 +3,7 @@ import io
 import pytest
 import requests
 from django.conf import settings
+from django.contrib.staticfiles import finders
 from django.core.files.storage import default_storage, storages
 from django.db import IntegrityError
 from kombu.exceptions import OperationalError
@@ -273,3 +274,24 @@ def test_photo_link_is_signed_and_expires():
     url = S3Storage(**options).url("photo")
     assert url.startswith("http://localhost:9000/photos/photo?")
     assert "X-Amz-Signature=" in url and "X-Amz-Expires=900" in url
+
+
+def test_admin_is_only_for_staff_and_has_its_styles(client, inference):
+    upload(signed_in())
+    client.force_login(User.objects.get())
+    assert client.get("/admin/analyses/analysis/").status_code == 302
+
+    client.force_login(User.objects.create_superuser("admin@example.com", PASSWORD))
+    page = client.get("/admin/analyses/analysis/")
+    assert page.status_code == 200
+    assert b'<span class="badge done">' in page.content
+    assert b"admin_theme.css" in page.content
+    assert b"/photos/" not in page.content
+    analysis = client.get(f"/admin/analyses/analysis/{Analysis.objects.get().pk}/change/")
+    assert analysis.status_code == 200 and b"/photos/" not in analysis.content
+    assert client.get("/admin/accounts/user/").status_code == 200
+    assert client.get("/admin/accounts/user/add/").status_code == 403
+
+
+def test_static_files_are_found():
+    assert finders.find("admin_theme.css") and finders.find("admin/css/base.css")
