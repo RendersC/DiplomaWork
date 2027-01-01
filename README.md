@@ -61,9 +61,6 @@ the tag `pre-defense-1` (see [prior-work snapshot](docs/12-project-charter.md#12
 | PA4 Testing and evaluation | 8 | `pa4` | planned |
 | ETR Complete project package | 10 | `etr` | planned |
 
-AI use is disclosed in [docs/ai-usage.md](docs/ai-usage.md); key prompts are kept in
-[docs/ai-log.md](docs/ai-log.md).
-
 ## Selected technologies
 
 | Layer | Technology |
@@ -88,7 +85,6 @@ Justification: [docs/05-technology-comparison.md](docs/05-technology-comparison.
   - [07 Architecture](docs/07-architecture.md) · [08 Prototype](docs/08-prototype.md) · [09 Verification plan](docs/09-verification-plan.md)
   - [10 Project management and risks](docs/10-project-management.md) · [11 Supervisor feedback](docs/11-supervisor-feedback.md) · [12 Project charter](docs/12-project-charter.md)
   - [13 Standards check](docs/13-standards-check.md) · [Architecture decisions](docs/adr/README.md)
-  - [AI usage statement](docs/ai-usage.md) · [AI prompt log](docs/ai-log.md)
 - Diagrams: [diagrams/](diagrams/)
 - Prototype: [prototype/](prototype/)
 
