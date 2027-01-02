@@ -8,7 +8,7 @@ skinparam component {
   BorderStyle<<planned>> dashed
 }
 component "Web application\n(React + TypeScript)\nsrc/frontend" as web
-component "Nginx: HTTPS, static files,\nrouting of /api" <<planned>> as nginx
+component "Nginx: HTTPS, static files,\nrouting\nsrc/frontend/nginx" as nginx
 component "Backend API\n(Django + DRF)\nsrc/backend" as api
 component "Analysis worker\n(Celery)\nsrc/backend/analyses/tasks.py" as worker
 component "Inference service\n(FastAPI + ONNX Runtime)\nsrc/inference" as inf
@@ -27,7 +27,7 @@ worker <-- redis : takes a job
 worker --> s3 : reads the photo
 worker --> inf : POST /detect
 worker --> db : findings, status
-web ..> s3 : loads the photo\nby the signed link
+nginx --> s3 : photos by\nsigned links
 worker ..> adapter
 adapter ..> gemini
 note bottom of adapter : After the MVP (FR-7)

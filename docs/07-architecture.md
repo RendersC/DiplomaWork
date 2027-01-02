@@ -37,7 +37,7 @@ To render: `plantuml -o ../export diagrams/src/*.puml`.
 | Component | Responsibility | Requirements | Code |
 |---|---|---|---|
 | Web application (React) | Screens, polling, boxes over the photo | FR-1–FR-3, FR-6, FR-9, NFR-11, NFR-15, NFR-16 | `src/frontend` |
-| Nginx (*planned*) | HTTPS, static files, `/api` | NFR-8 | DIP-32 |
+| Nginx | HTTPS, static files, routing of `/api`, `/admin` and `/photos`, limit of log-in attempts | NFR-8 | `src/frontend/nginx` |
 | Backend API (Django + DRF) | Accounts, consent, analyses, signed links, admin | FR-1–FR-3, FR-9, FR-10, FR-12, FR-17, NFR-9 | `src/backend` |
 | Analysis worker (Celery) | Background analysis, retries | NFR-2, NFR-4, NFR-6 | `src/backend/analyses/tasks.py` |
 | Inference service (FastAPI + ONNX Runtime) | Quality check and detection, no state | FR-4, FR-5, NFR-1, NFR-7 | `src/inference` |
@@ -60,7 +60,7 @@ To render: `plantuml -o ../export diagrams/src/*.puml`.
 - **Alternatives:** Kubernetes would restart and scale containers across servers, but one server is enough for the target of 20
   analyses per minute (NFR-3). A GPU server is not needed if NFR-1 is met on the CPU.
 - **Implementation:** `docker-compose.yml`; CI starts it for every pull request. Today it runs only locally and in CI;
-  the server in Kazakhstan and Nginx are planned.
+  the server in Kazakhstan is planned. Only Nginx is open to the network; security check: [14](14-security-checklist.md).
 
 ## 7.5 Main scenario: analysis of a photo
 

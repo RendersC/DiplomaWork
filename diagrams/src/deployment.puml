@@ -9,8 +9,10 @@ node "User device" {
   artifact "Browser (phone, 390 px and wider)" as browser
 }
 node "Server in Kazakhstan: 4 vCPU, 8 GB RAM, no GPU" {
-  node "nginx (443)" <<planned>> as nginx
-  node "backend (8000)" as backend {
+  node "web (443, 80 redirects)" as nginx {
+    artifact "Nginx, built React files"
+  }
+  node "backend (8000, internal)" as backend {
     artifact "gunicorn, 3 workers"
   }
   node "worker" as worker {
@@ -24,14 +26,14 @@ node "Server in Kazakhstan: 4 vCPU, 8 GB RAM, no GPU" {
   }
   database "db (5432, internal)\nPostgreSQL 17, volume db" as db
   queue "redis (6379, internal)" as redis
-  database "storage (9000)\nSeaweedFS, volume photos" as storage
+  database "storage (9000, internal)\nSeaweedFS, volume photos" as storage
 }
 node "Google Colab, T4 GPU (offline)" as colab {
   artifact "ml/train.py"
 }
 browser --> nginx : HTTPS
 nginx --> backend : HTTP
-browser --> storage : signed links
+nginx --> storage : signed links
 backend --> db
 backend --> redis
 backend --> storage

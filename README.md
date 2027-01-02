@@ -40,11 +40,12 @@ Full statement: [docs/01-project-proposal.md](docs/01-project-proposal.md).
 analysis history, user accounts, evaluation of detection quality and performance.
 **Out of scope:** clinical diagnosis, X-ray / CBCT analysis, treatment planning, mobile apps.
 
-**Current status (26.12.2026):** the main scenario works end to end: register → consent → photo
-upload → result with boxes, plus history and deletion. The first detector is trained; metrics on the
+**Current status (02.01.2027):** the main scenario works end to end: register → consent → photo
+upload → result with boxes, plus history, deletion of an analysis or the whole
+account, and HTTPS. The first detector is trained; metrics on the
 validation split and their limits are in [ml/README.md](ml/README.md). On front-view photos the
 detector is weak: only 24 of 885 front photos in the training split have caries labels. Not done yet:
-final evaluation on the test split, LLM explanation, Nginx with HTTPS.
+final evaluation on the test split, LLM explanation, deployment on a server.
 
 ## Capstone Project course (CP 2026)
 
@@ -84,7 +85,7 @@ Justification: [docs/05-technology-comparison.md](docs/05-technology-comparison.
   - [04 Existing systems](docs/04-existing-systems.md) · [05 Technology comparison](docs/05-technology-comparison.md) · [06 Requirements](docs/06-requirements.md)
   - [07 Architecture](docs/07-architecture.md) · [08 Prototype](docs/08-prototype.md) · [09 Verification plan](docs/09-verification-plan.md)
   - [10 Project management and risks](docs/10-project-management.md) · [11 Supervisor feedback](docs/11-supervisor-feedback.md) · [12 Project charter](docs/12-project-charter.md)
-  - [13 Standards check](docs/13-standards-check.md) · [Architecture decisions](docs/adr/README.md)
+  - [13 Standards check](docs/13-standards-check.md) · [14 Security checklist](docs/14-security-checklist.md) · [Architecture decisions](docs/adr/README.md)
 - Diagrams: [diagrams/](diagrams/)
 - Prototype: [prototype/](prototype/)
 
@@ -111,24 +112,21 @@ config/        configuration examples (.env.example)
 
 ## Setup, execution and testing
 
-Needs Docker, Node.js 24 and a trained model in `models/best.onnx` (not in Git, see [ml/](ml/)).
+Needs Docker and a trained model in `models/best.onnx` (not in Git, see [ml/](ml/)).
 
 ```
 cp config/.env.example .env      # then replace the "change-me" values
-docker compose up --build        # API: http://localhost:8000/api
+docker compose up --build        # https://localhost
 python tests/smoke/smoke.py prototype/assets/sample-teeth.jpg   # needs: pip install requests
 ```
 
-Web application, in a second terminal:
-
-```
-cd src/frontend
-npm ci
-npm run dev                      # http://localhost:5173
-```
+Without a certificate of your own a self-signed one is created, so the browser shows a warning on `localhost`.
+If port 80 or 443 is busy, change `HTTP_PORT`, `HTTPS_PORT` and `S3_PUBLIC_ENDPOINT` in `.env`, and give the smoke
+test the new address as the second argument. Development of the web application:
+[src/frontend/README.md](src/frontend/README.md).
 
 Tests of the components: [src/backend/README.md](src/backend/README.md),
-[src/inference/README.md](src/inference/README.md). Web application: [src/frontend/README.md](src/frontend/README.md).
+[src/inference/README.md](src/inference/README.md).
 
 ## Workflow
 

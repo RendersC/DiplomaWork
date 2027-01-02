@@ -23,9 +23,9 @@ Mapping between the requirements ([docs/06-requirements.md](../docs/06-requireme
 | NFR-5 (Should) | Result returned when the LLM is down | Fault injection | after the MVP |
 | NFR-6 (Should) | `test_failed_job_is_retried_twice_and_reported`, `test_nothing_is_left_when_the_queue_is_down` | API | passes |
 | NFR-7 | mAP@0.5 and recall on the frozen test split; `test_manifest_has_no_patient_leakage` | Experiment; unit | split passes; experiment planned (DIP-35) |
-| NFR-8 | `test_password_is_hashed_and_not_returned`, `test_401_with_an_expired_token`. HTTPS, `check --deploy` | API; checklist | passes; checklist planned (DIP-32) |
+| NFR-8 | `test_password_is_hashed_and_not_returned`, `test_401_with_an_expired_token`. HTTPS and headers: smoke; `check --deploy`; [checklist](../docs/14-security-checklist.md) | API; CI; checklist | passes |
 | NFR-9 | `test_photo_link_is_signed_and_expires`; smoke: unsigned link returns 403 | API | passes |
-| NFR-10 | No secrets in the repository | gitleaks (CI) | planned (DIP-32) |
+| NFR-10 | No secrets in the repository | gitleaks (CI) | passes |
 | NFR-11 | Key scenarios at 390 px | E2E (Playwright) | planned (DIP-26) |
 | NFR-13 | CI on every pull request; the backend job fails below 70% coverage | CI | passes |
 | NFR-14 | Smoke test starts `docker compose up` in CI. Clean machine with the README only | CI; manual | passes in CI; manual planned (DIP-40) |
