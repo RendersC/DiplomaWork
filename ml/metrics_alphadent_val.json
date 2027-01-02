@@ -1,0 +1,289 @@
+{
+  "dataset": "AlphaDent",
+  "split": "val",
+  "model_version": "sha256:3d1fb3326d2b",
+  "image_size": 640,
+  "median_finding_area": 0.0198,
+  "thresholds": {
+    "0.05": {
+      "total": {
+        "photos": 83,
+        "patients": 22,
+        "lesions": 258,
+        "lesions_found": 101,
+        "recall": 0.391,
+        "recall_95ci": [
+          0.283,
+          0.522
+        ],
+        "findings": 137,
+        "correct_findings": 81,
+        "precision": 0.591,
+        "caries_photos": 64,
+        "caries_photos_with_findings": 44,
+        "healthy_photos_with_findings": 10
+      },
+      "front": {
+        "photos": 20,
+        "patients": 16,
+        "lesions": 82,
+        "lesions_found": 10,
+        "recall": 0.122,
+        "recall_95ci": [
+          0.022,
+          0.242
+        ],
+        "findings": 10,
+        "correct_findings": 8,
+        "precision": 0.8,
+        "caries_photos": 16,
+        "caries_photos_with_findings": 6,
+        "healthy_photos_with_findings": 0
+      },
+      "side": {
+        "photos": 5,
+        "patients": 2,
+        "lesions": 19,
+        "lesions_found": 1,
+        "recall": 0.053,
+        "recall_95ci": [
+          0.0,
+          0.091
+        ],
+        "findings": 1,
+        "correct_findings": 1,
+        "precision": 1.0,
+        "caries_photos": 4,
+        "caries_photos_with_findings": 1,
+        "healthy_photos_with_findings": 0
+      },
+      "chewing": {
+        "photos": 58,
+        "patients": 22,
+        "lesions": 157,
+        "lesions_found": 90,
+        "recall": 0.573,
+        "recall_95ci": [
+          0.462,
+          0.678
+        ],
+        "findings": 126,
+        "correct_findings": 72,
+        "precision": 0.571,
+        "caries_photos": 44,
+        "caries_photos_with_findings": 37,
+        "healthy_photos_with_findings": 10
+      }
+    },
+    "0.1": {
+      "total": {
+        "photos": 83,
+        "patients": 22,
+        "lesions": 258,
+        "lesions_found": 80,
+        "recall": 0.31,
+        "recall_95ci": [
+          0.21,
+          0.427
+        ],
+        "findings": 99,
+        "correct_findings": 60,
+        "precision": 0.606,
+        "caries_photos": 64,
+        "caries_photos_with_findings": 41,
+        "healthy_photos_with_findings": 7
+      },
+      "front": {
+        "photos": 20,
+        "patients": 16,
+        "lesions": 82,
+        "lesions_found": 9,
+        "recall": 0.11,
+        "recall_95ci": [
+          0.018,
+          0.237
+        ],
+        "findings": 7,
+        "correct_findings": 5,
+        "precision": 0.714,
+        "caries_photos": 16,
+        "caries_photos_with_findings": 6,
+        "healthy_photos_with_findings": 0
+      },
+      "side": {
+        "photos": 5,
+        "patients": 2,
+        "lesions": 19,
+        "lesions_found": 0,
+        "recall": 0.0,
+        "recall_95ci": [
+          0.0,
+          0.0
+        ],
+        "findings": 0,
+        "correct_findings": 0,
+        "precision": null,
+        "caries_photos": 4,
+        "caries_photos_with_findings": 0,
+        "healthy_photos_with_findings": 0
+      },
+      "chewing": {
+        "photos": 58,
+        "patients": 22,
+        "lesions": 157,
+        "lesions_found": 71,
+        "recall": 0.452,
+        "recall_95ci": [
+          0.346,
+          0.559
+        ],
+        "findings": 92,
+        "correct_findings": 55,
+        "precision": 0.598,
+        "caries_photos": 44,
+        "caries_photos_with_findings": 35,
+        "healthy_photos_with_findings": 7
+      }
+    },
+    "0.18": {
+      "total": {
+        "photos": 83,
+        "patients": 22,
+        "lesions": 258,
+        "lesions_found": 70,
+        "recall": 0.271,
+        "recall_95ci": [
+          0.167,
+          0.383
+        ],
+        "findings": 69,
+        "correct_findings": 49,
+        "precision": 0.71,
+        "caries_photos": 64,
+        "caries_photos_with_findings": 35,
+        "healthy_photos_with_findings": 6
+      },
+      "front": {
+        "photos": 20,
+        "patients": 16,
+        "lesions": 82,
+        "lesions_found": 8,
+        "recall": 0.098,
+        "recall_95ci": [
+          0.0,
+          0.215
+        ],
+        "findings": 4,
+        "correct_findings": 4,
+        "precision": 1.0,
+        "caries_photos": 16,
+        "caries_photos_with_findings": 4,
+        "healthy_photos_with_findings": 0
+      },
+      "side": {
+        "photos": 5,
+        "patients": 2,
+        "lesions": 19,
+        "lesions_found": 0,
+        "recall": 0.0,
+        "recall_95ci": [
+          0.0,
+          0.0
+        ],
+        "findings": 0,
+        "correct_findings": 0,
+        "precision": null,
+        "caries_photos": 4,
+        "caries_photos_with_findings": 0,
+        "healthy_photos_with_findings": 0
+      },
+      "chewing": {
+        "photos": 58,
+        "patients": 22,
+        "lesions": 157,
+        "lesions_found": 62,
+        "recall": 0.395,
+        "recall_95ci": [
+          0.281,
+          0.504
+        ],
+        "findings": 65,
+        "correct_findings": 45,
+        "precision": 0.692,
+        "caries_photos": 44,
+        "caries_photos_with_findings": 31,
+        "healthy_photos_with_findings": 6
+      }
+    },
+    "0.25": {
+      "total": {
+        "photos": 83,
+        "patients": 22,
+        "lesions": 258,
+        "lesions_found": 60,
+        "recall": 0.233,
+        "recall_95ci": [
+          0.139,
+          0.345
+        ],
+        "findings": 56,
+        "correct_findings": 42,
+        "precision": 0.75,
+        "caries_photos": 64,
+        "caries_photos_with_findings": 30,
+        "healthy_photos_with_findings": 4
+      },
+      "front": {
+        "photos": 20,
+        "patients": 16,
+        "lesions": 82,
+        "lesions_found": 4,
+        "recall": 0.049,
+        "recall_95ci": [
+          0.0,
+          0.121
+        ],
+        "findings": 2,
+        "correct_findings": 2,
+        "precision": 1.0,
+        "caries_photos": 16,
+        "caries_photos_with_findings": 2,
+        "healthy_photos_with_findings": 0
+      },
+      "side": {
+        "photos": 5,
+        "patients": 2,
+        "lesions": 19,
+        "lesions_found": 0,
+        "recall": 0.0,
+        "recall_95ci": [
+          0.0,
+          0.0
+        ],
+        "findings": 0,
+        "correct_findings": 0,
+        "precision": null,
+        "caries_photos": 4,
+        "caries_photos_with_findings": 0,
+        "healthy_photos_with_findings": 0
+      },
+      "chewing": {
+        "photos": 58,
+        "patients": 22,
+        "lesions": 157,
+        "lesions_found": 56,
+        "recall": 0.357,
+        "recall_95ci": [
+          0.248,
+          0.466
+        ],
+        "findings": 54,
+        "correct_findings": 40,
+        "precision": 0.741,
+        "caries_photos": 44,
+        "caries_photos_with_findings": 28,
+        "healthy_photos_with_findings": 4
+      }
+    }
+  }
+}

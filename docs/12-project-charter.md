@@ -31,7 +31,7 @@ measured quality and performance ([03](03-literature-review.md), [04](04-existin
 | Dental clinics, school prevention programmes | Pre-visit triage, mass screening | Low now: future adopters | Considered in requirements; not engaged in the course |
 | Supervisor / course instructor | Feasible scope, evidence of engineering and research quality | High: approves scope and grades | Weekly reviews; feedback log ([11](11-supervisor-feedback.md)) |
 | Team | Pass the course and the diploma | High | Owners of tasks in YouTrack, reviewers of each other's pull requests |
-| Dataset authors (Zenodo dataset, AlphaDent) | Attribution under CC BY 4.0 / CC BY-SA 4.0 | Low: licence terms | Licences recorded in [01](01-project-proposal.md); attribution in the README |
+| Dataset authors (Zenodo dataset, AlphaDent) | Attribution under CC BY 4.0 | Low: licence terms | Licences recorded in [01](01-project-proposal.md); attribution in the README |
 | LLM provider (Google, Gemini API) | API terms, rate limits, cost | Medium: external dependency | Used only for the baseline and explanations, behind an adapter |
 
 ## 12.3 Aim and measurable objectives
@@ -102,7 +102,7 @@ used only as a baseline and, later, for wording.
   sprint plan are part of PA2.
 - Budget: free GPU (Google Colab / Kaggle) for training; LLM API ≤ 20 USD for the whole project;
   one 4-vCPU / 8 GB server or a local machine with the same limits for experiments.
-- Data: only open datasets with CC BY 4.0 / CC BY-SA 4.0 licences; no patient photographs are
+- Data: only open datasets with CC BY 4.0 licences; no patient photographs are
   collected or stored in Git.
 - Assumption to verify: open datasets are close enough to users' smartphone photos (risk R1 in
   [10](10-project-management.md)); this is why the evaluation includes a second dataset and

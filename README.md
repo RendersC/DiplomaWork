@@ -93,7 +93,9 @@ Justification: [docs/05-technology-comparison.md](docs/05-technology-comparison.
 
 The detector is trained on "Annotated intraoral image dataset for dental caries detection" by
 S. M. Faizan Ahmed et al., [doi:10.5281/zenodo.14827784](https://doi.org/10.5281/zenodo.14827784),
-CC BY 4.0. Split and changes: [ml/README.md](ml/README.md).
+CC BY 4.0. "AlphaDent" by E. Sosnin et al.,
+[doi:10.5281/zenodo.16582489](https://doi.org/10.5281/zenodo.16582489), CC BY 4.0, is used for the external check and for
+the next training. Splits and changes: [ml/README.md](ml/README.md).
 
 ## Repository structure
 

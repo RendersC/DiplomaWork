@@ -24,7 +24,9 @@ test; the mapping is kept in `tests/README.md`.
 
 - Dataset A: Annotated intraoral image dataset (6,313 images) [Lit 6].
 - Dataset B: AlphaDent (1,320 images) [Lit 7]; caries classes merged into one class "caries"
-  to match dataset A; segmentation masks converted to boxes.
+  to match dataset A. Masks of lesions are converted to boxes of about the size of a tooth for the training. In the
+  evaluation a lesion counts as found when its centre is inside a finding, because IoU between a tooth and a lesion has no
+  meaning ([ml/README.md](../ml/README.md)).
 - Split: 70 / 15 / 15 (train / validation / test) by patient, frozen in
   [ml/splits/dataset_a_v1.csv](../ml/splits/dataset_a_v1.csv). The published split of dataset A is
   not used: all 440 identified patients of its test part also occur in its train part
@@ -41,7 +43,7 @@ compared with a multimodal LLM used zero-shot?
 | System under test | YOLO model exported to ONNX, as served by the inference service |
 | Baseline 1 | Multimodal LLM, zero-shot, asked to return caries boxes as JSON (same prompt for all images). Proposed model: `gemini-3.8-flash`, because Gemini 2.5 Flash is deprecated ([ADR 0005](adr/0005-llm-baseline-model.md)) |
 | Baseline 2 | Published result on the same dataset: YOLOv8s mAP@0.5 = 0.841 [Lit 6]; context only, its split mixes patients |
-| Test set | Frozen test split of dataset A (934 images after the exclusion of photos with invalid boxes); cross-dataset test on dataset B test split |
+| Test set | Frozen test split of dataset A (934 images after the exclusion of photos with invalid boxes); cross-dataset test on dataset B test split (163 photos of 41 patients, [manifest](../ml/splits/dataset_b_v1.csv)) |
 | Box-level metrics | Precision, recall, F1 at IoU ≥ 0.5; mAP@0.5; mAP@0.5:0.95 |
 | Image-level metrics | Sensitivity, specificity, AUC for "image has caries" |
 | Confidence threshold | Chosen on the validation split to maximise F2 (recall counts more than precision, because missed caries is worse than a false alarm, interview D5), then fixed |

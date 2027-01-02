@@ -87,7 +87,7 @@ for YouTrack).
 | DIP-31 | History and deletion screens | Файзрахман | Done (26.12) |
 | DIP-32 | Nginx, HTTPS, gitleaks and security checklist | Әділдабек | In review (02.01) |
 | DIP-33 | Photo quality check on 50+50 photos and check of unlabelled photos | Файзрахман | To do |
-| DIP-34 | Dataset B (AlphaDent) conversion and robustness check (RQ3) | Файзрахман | To do |
+| DIP-34 | Dataset B (AlphaDent) conversion and robustness check (RQ3) | Әділдабек (conversion), Файзрахман (check of the views, robustness) | Conversion in review (02.01) |
 | DIP-35 | Detection experiment: detector vs LLM baseline (RQ1) | Файзрахман | To do |
 | DIP-36 | Load tests and serving comparison (RQ2) | Әділдабек | To do |
 | DIP-37 | MTR: prototype demo and progress report | Әділдабек | In progress |
@@ -117,7 +117,7 @@ estimates of the team, not measurements.
 | R6 | Fewer than 5 participants for the usability test | Medium, 30% | Low | 6 h = 15,800 | 4,700 | Файзрахман | Reduce: invite participants in January, allow online sessions | Open |
 | R7 | A team member is unavailable | Low, 20% | High | 40 h = 105,100 | 21,000 | Әділдабек | Reduce: small tasks, documentation, reviews; reserve of hours | Open |
 | R8 | Secrets or personal data get into Git or leak | Low, 10% | High | 24 h = 63,100 | 6,300 | Әділдабек | Avoid: no real patient photos, `.env` is not in Git, gitleaks (DIP-32), signed links | Open |
-| R9 | A licence restricts the use (AlphaDent CC BY-SA, YOLO AGPL-3.0) | Low, 10% | Medium | 10 h = 26,300 | 2,600 | Әділдабек | Accept: open educational project, attribution in the README; check again before the release | Open |
+| R9 | A licence restricts the use (YOLO AGPL-3.0) | Low, 10% | Medium | 10 h = 26,300 | 2,600 | Әділдабек | Accept: open educational project, attribution in the README; check again before the release | Open |
 | R10 | Schedule slip: the November and December milestones were missed | High, 50% | High | 30 h = 78,900 | 39,400 | Әділдабек | Reduce: main scenario first, *Should* items postponed, weekly comparison with §10.8 | **Occurred**, being recovered |
 | R11 | Photos are stored outside Kazakhstan or without proper consent | Medium, 30% | High | 12 h + 55.4 USD = 57,000 | 17,100 | Әділдабек | Avoid: rent the server only in Kazakhstan, complete the consent (DIP-30) before any real user | Open |
 | R12 | A component is discontinued | Low, 20% | Low | 6 h = 15,800 | 3,200 | Әділдабек | Reduce: standard protocols (S3, SQL, ONNX), fixed versions | **Occurred**: MinIO, ADR 0003 |

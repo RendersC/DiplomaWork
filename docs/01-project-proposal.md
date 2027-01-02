@@ -104,7 +104,7 @@ the Capstone Project course; the course scope and MVP are in
 | Dataset | Content | Licence |
 |---|---|---|
 | Annotated intraoral image dataset for dental caries detection, Zenodo, doi:10.5281/zenodo.14827784 | 6,313 intraoral photographs, bounding boxes of carious lesions, YOLO/COCO formats | CC BY 4.0 |
-| AlphaDent, github.com/ZFTurbo/AlphaDent | 1,320 photographs of 295 patients, instance segmentation, 9 classes including 6 caries classes | CC BY-SA 4.0 |
+| AlphaDent, github.com/ZFTurbo/AlphaDent | 1,320 photographs of 295 patients, instance segmentation, 9 classes including 6 caries classes | CC BY 4.0 |
 
 ## 1.10 Engineering complexity
 
