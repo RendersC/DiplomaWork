@@ -83,9 +83,9 @@ for YouTrack).
 | DIP-26 | Frontend end-to-end smoke tests | Файзрахман | To do |
 | DIP-28 | PA1: problem definition and related work | Әділдабек | Done (submitted 19.12.2026) |
 | DIP-29 | PA2: project plan, requirements and design | Әділдабек | Done |
-| DIP-30 | Consent content under KZ law and account deletion | Әділдабек | In review (01.01) |
+| DIP-30 | Consent content under KZ law and account deletion | Әділдабек | Done (01.01) |
 | DIP-31 | History and deletion screens | Файзрахман | Done (26.12) |
-| DIP-32 | Nginx, HTTPS, gitleaks and security checklist | Әділдабек | To do |
+| DIP-32 | Nginx, HTTPS, gitleaks and security checklist | Әділдабек | In review (02.01) |
 | DIP-33 | Photo quality check on 50+50 photos and check of unlabelled photos | Файзрахман | To do |
 | DIP-34 | Dataset B (AlphaDent) conversion and robustness check (RQ3) | Файзрахман | To do |
 | DIP-35 | Detection experiment: detector vs LLM baseline (RQ1) | Файзрахман | To do |
@@ -94,7 +94,7 @@ for YouTrack).
 | DIP-38 | PA3: MVP integration, defects, release | Әділдабек | To do |
 | DIP-39 | PA4: testing and evaluation report | Файзрахман | To do |
 | DIP-40 | ETR: deployment, documentation, defence | Әділдабек | To do |
-| DIP-41 | Restyle the web interface | Әділдабек | In review (29.12) |
+| DIP-41 | Restyle the web interface and the admin pages | Әділдабек | Done (01.01) |
 
 YouTrack is the source of truth for task state; [youtrack-tasks.csv](youtrack-tasks.csv) is the
 initial import file of 14.10.2026.
