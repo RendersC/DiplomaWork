@@ -75,7 +75,7 @@ for YouTrack).
 | DIP-18 | Frontend skeleton | Файзрахман | Done |
 | DIP-19 | LLM baseline experiment script | Файзрахман | To do |
 | DIP-20 | Inference service with `/detect` | Әділдабек | Done |
-| DIP-21 | Photo capture guidance in React | Файзрахман | Mostly done in #22; tips for upper and lower views missing |
+| DIP-21 | Photo capture guidance in React | Файзрахман | #22; tips for upper and lower views in review (02.01) |
 | DIP-22 | Photo upload validation in React | Файзрахман | Partly: file type in the browser, size and content on the server |
 | DIP-23 | Non-diagnostic disclaimer in the results UI | Файзрахман | Done in #22 |
 | DIP-24 | Loading, empty and failure states | Файзрахман | Done in #22 |

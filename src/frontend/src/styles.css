@@ -71,6 +71,7 @@ main {
   text-align: left;
 }
 .reminder p { margin: 6px 0 0; }
+.hero .notice { width: 100%; margin: 16px 0 0; text-align: left; }
 .title {
   display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
   margin: 0 0 20px;

@@ -45,9 +45,13 @@ export default function Upload() {
         <b>This is not a diagnosis</b>
         <p>CariesScan shows visual signs on a photo. Only a dentist can confirm caries.</p>
       </aside>
+      <p className="notice">
+        <b>Photograph the chewing surfaces.</b> On photos of the teeth from the front or from the
+        side, caries is often missed: no findings there does not mean that the teeth are healthy.
+      </p>
       <ul className="tips">
         <li><Icon name="sun" /><b>Light</b>Use daylight or a bright lamp, no flash glare</li>
-        <li><Icon name="smile" /><b>Framing</b>Open your mouth wide, teeth fill most of the photo</li>
+        <li><Icon name="smile" /><b>Upper and lower teeth</b>Open your mouth wide. Take one photo of the upper and one of the lower teeth, each filling most of the photo</li>
         <li><Icon name="phone" /><b>Focus</b>Hold the phone still: blurry photos are rejected</li>
       </ul>
     </div>
