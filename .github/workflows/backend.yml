@@ -34,9 +34,12 @@ jobs:
           python-version: "3.13"
       - run: pip install onnx numpy requests
       - run: |
-          cp config/.env.example .env
+          # Port 443 of the runner is sometimes busy.
+          sed -e 's/^HTTP_PORT=.*/HTTP_PORT=8081/' -e 's/^HTTPS_PORT=.*/HTTPS_PORT=8443/' \
+              -e 's#^S3_PUBLIC_ENDPOINT=.*#S3_PUBLIC_ENDPOINT=https://localhost:8443#' \
+              config/.env.example > .env
           mkdir -p models && python tests/smoke/stub_model.py models/best.onnx
       - run: docker compose up --build --detach
-      - run: python tests/smoke/smoke.py prototype/assets/sample-teeth.jpg
+      - run: python tests/smoke/smoke.py prototype/assets/sample-teeth.jpg https://localhost:8443
       - if: failure()
         run: docker compose ps --all && docker compose logs --tail 80
