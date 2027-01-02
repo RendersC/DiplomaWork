@@ -42,11 +42,39 @@ The manifest is not regenerated; a different split needs a new version of the fi
   8 of 690 boxes). These photos are excluded when the dataset is built and are listed in
   `excluded.csv` in the output folder, so the final counts are slightly lower than in the table.
 
+## Dataset B: AlphaDent
+
+Source: E. Sosnin et al., "AlphaDent", [doi:10.5281/zenodo.16582489](https://doi.org/10.5281/zenodo.16582489), licence
+CC BY 4.0 (Zenodo; the copy on Hugging Face says Apache 2.0). 1,320 labelled photos taken with a DSLR camera: front and side
+photos and the chewing surfaces. It is used because dataset A has only 24 front photos with caries for training.
+
+```
+python ml/dataset_b.py build AlphaDent.zip data/b
+```
+
+Split `splits/dataset_b_v1.csv`, by patient. The published validation part stays validation; the published test part has no
+labels, so our test part is taken from the published train part. `build` does not unpack the test part.
+
+| Split | Photos | With caries | Patients |
+|---|---|---|---|
+| train | 1,074 | 739 (68.8%) | 230 |
+| val | 83 | 64 (77.1%) | 22 |
+| test | 163 | 107 (65.6%) | 41 |
+
+Changes made:
+
+- Six caries classes become one class; abrasion, filling and crown are not used.
+- **Lesion → tooth.** Dataset A has a box around the whole tooth, AlphaDent a mask of the lesion. The median finding of the first
+  model is 8 times larger than the median lesion. For the training a lesion is grown to 10% of the longer side of the photo, and
+  strongly overlapping boxes become one. This is an approximation: the border of the tooth is not known, and a box may
+  include the gum or a part of the next tooth.
+- Photos are made smaller, to 1,280 px.
+
 ## Training
 
 Open [notebooks/train_colab.ipynb](notebooks/train_colab.ipynb)
 ([in Colab](https://colab.research.google.com/github/RendersC/DiplomaWork/blob/main/ml/notebooks/train_colab.ipynb))
-with a T4 GPU. It downloads the dataset, trains `yolo11s` with the configuration in
+with a T4 GPU. It downloads both datasets, trains `yolo11s` with the configuration in
 [train.py](train.py), evaluates the exported ONNX model on the validation split and saves the
 weights and `metrics_val.json` to Google Drive. Weights are not stored in Git.
 
@@ -103,3 +131,24 @@ Metrics for each view at the threshold 0.18, IoU 0.5 ([metrics_val_views.json](m
 The threshold is **0.18**, chosen by the highest F2 as planned in docs/09 §9.3: about 3 of 10 marked regions are
 false alarms, and 6 of 100 labelled regions are missed. These numbers were also used to choose the
 model and the threshold, so they are optimistic. The test split has not been used yet (DIP-35).
+
+### First model on dataset B, 02.01.2027 (external check, validation part)
+
+[metrics_alphadent_val.json](metrics_alphadent_val.json), made by `eval_lesions.py`. Threshold 0.18. A lesion is found when its
+centre is inside a finding; IoU is not used, because the two datasets mark different things.
+
+| View | Photos (patients) | Lesions found | Recall, 95% interval | Photos with caries where something is found |
+|---|---|---|---|---|
+| front | 20 (16) | 8 of 82 | 0.10 (0.00–0.22) | 4 of 16 |
+| side | 5 (2) | 0 of 19 | 0.00 | 0 of 4 |
+| chewing surfaces | 58 (22) | 62 of 157 | 0.40 (0.28–0.50) | 31 of 44 |
+
+- **The model is not usable on front and side photos.** A lower threshold does not help: at 0.05 it finds 10 of 82 lesions
+  on front photos. It has not learned such examples.
+- On chewing surfaces it is also weaker than on dataset A. The numbers cannot be compared directly with the recall of 0.94
+  there: the camera, the labelling (AlphaDent includes very small lesions) and the way of counting differ.
+- The sample is small, and the views were set by eye from thumbnails (`splits/dataset_b_val_views.csv`); a second person
+  has to check them.
+
+Next step: training on both datasets with 640 and 960 px. The notebook compares the new models with the first one on the same
+photos. The test parts of both datasets stay unused until DIP-35.
